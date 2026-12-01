@@ -1392,32 +1392,42 @@ html[data-theme="dark"] .dt-switch .dt-moon{display:block}
 html[data-theme="dark"] .bk-send{box-shadow:0 0 0 10px #132634,0 14px 30px rgba(224,158,0,.4)}
 
 /* =========================================================
-   Header v3 — dark, centred logo, split menu with thin gold lines
-   (inspired by national tourism-board headers)
+   Header v3 — centred logo, split menu with thin gold lines.
+   White in day mode, deep navy in night mode.
    ========================================================= */
 .fh-top{background:#010f19;border-bottom:1px solid rgba(255,215,106,.18)}
 @media (min-width:1101px){
   .fh-top .fh-in{position:relative;min-height:38px}
-  header.fh::before,header.fh.is-scrolled::before{background:linear-gradient(180deg,#03273a 0%,#011a29 100%)!important;border-bottom:1px solid rgba(255,215,106,.32)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+  header.fh::before,header.fh.is-scrolled::before{background:#fff!important;border-bottom:1px solid rgba(2,48,71,.14)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 10px 30px rgba(2,48,71,.08)}
   .fh-wrap{position:relative;display:block;max-width:1240px;height:128px;padding:0}
   header.fh.is-scrolled .fh-wrap{padding:0}
   .fh-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:0 18px}
-  .fh-brand img,header.fh.is-scrolled .fh-brand img{height:104px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45)) brightness(1.12) saturate(1.1)}
-  .fh-nav{position:absolute;left:24px;right:24px;top:62px;height:56px;margin:0;
-    background:linear-gradient(rgba(255,215,106,.55),rgba(255,215,106,.55)) left top/calc(50% - 128px) 1px no-repeat,
-               linear-gradient(rgba(255,215,106,.55),rgba(255,215,106,.55)) left bottom/calc(50% - 128px) 1px no-repeat,
-               linear-gradient(rgba(255,215,106,.55),rgba(255,215,106,.55)) right top/calc(50% - 128px) 1px no-repeat,
-               linear-gradient(rgba(255,215,106,.55),rgba(255,215,106,.55)) right bottom/calc(50% - 128px) 1px no-repeat}
+  .fh-brand img,header.fh.is-scrolled .fh-brand img{height:104px;filter:drop-shadow(0 4px 10px rgba(2,48,71,.12))}
+  .fh-nav{--fh-lc:rgba(201,138,0,.65);position:absolute;left:24px;right:24px;top:62px;height:56px;margin:0;background:
+    linear-gradient(var(--fh-lc),var(--fh-lc)) left top/calc(50% - 128px) 1px no-repeat,
+    linear-gradient(var(--fh-lc),var(--fh-lc)) left bottom/calc(50% - 128px) 1px no-repeat,
+    linear-gradient(var(--fh-lc),var(--fh-lc)) right top/calc(50% - 128px) 1px no-repeat,
+    linear-gradient(var(--fh-lc),var(--fh-lc)) right bottom/calc(50% - 128px) 1px no-repeat}
   .fh-menu{height:100%;justify-content:space-between;gap:0;padding:0 6px}
   .fh-menu>li:nth-child(3){margin-right:236px}
   .fh-menu>li{display:flex;align-items:center;height:100%}
-  .fh-link,header.fh.is-scrolled .fh-link{color:#fff;height:100%;font-size:15.5px;letter-spacing:.08em;text-shadow:none}
-  .fh-link:hover,header.fh.is-scrolled .fh-link:hover{color:#FFD76A}
+  .fh-link,header.fh.is-scrolled .fh-link{color:#023047;height:100%;font-size:15.5px;letter-spacing:.08em;text-shadow:none}
+  .fh-link:hover,header.fh.is-scrolled .fh-link:hover{color:#B87800}
   .fh-link::after{bottom:10px}
   .fh-wrap>.fh-cta{position:absolute;top:9px;right:24px;width:200px;justify-content:space-between;margin:0}
   .fh-langdd{position:absolute;top:9px;right:238px}
   header.fh .fh-langbtn{height:46px;padding:0 16px;border:0;border-radius:999px;color:#023047;font-weight:800;background:linear-gradient(135deg,#FFD76A,#FFB703 55%,#E09E00);box-shadow:0 8px 22px rgba(224,158,0,.3)}
   header.fh .fh-langbtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(224,158,0,.45)}
+  /* night mode */
+  html[data-theme="dark"] header.fh::before,html[data-theme="dark"] header.fh.is-scrolled::before{background:linear-gradient(180deg,#03273a 0%,#011a29 100%)!important;border-bottom:1px solid rgba(255,215,106,.32)!important;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+  html[data-theme="dark"] .fh-brand img,html[data-theme="dark"] header.fh.is-scrolled .fh-brand img{filter:drop-shadow(0 6px 18px rgba(0,0,0,.45)) brightness(1.12) saturate(1.1)}
+  html[data-theme="dark"] .fh-nav{--fh-lc:rgba(255,215,106,.55);background:
+    linear-gradient(var(--fh-lc),var(--fh-lc)) left top/calc(50% - 128px) 1px no-repeat,
+    linear-gradient(var(--fh-lc),var(--fh-lc)) left bottom/calc(50% - 128px) 1px no-repeat,
+    linear-gradient(var(--fh-lc),var(--fh-lc)) right top/calc(50% - 128px) 1px no-repeat,
+    linear-gradient(var(--fh-lc),var(--fh-lc)) right bottom/calc(50% - 128px) 1px no-repeat!important;border:0!important;box-shadow:none!important}
+  html[data-theme="dark"] .fh-link,html[data-theme="dark"] header.fh.is-scrolled .fh-link{color:#fff}
+  html[data-theme="dark"] .fh-link:hover,html[data-theme="dark"] header.fh.is-scrolled .fh-link:hover{color:#FFD76A}
 }
 @media (min-width:1101px) and (max-width:1260px){
   .fh-menu>li:nth-child(3){margin-right:190px}
@@ -1426,11 +1436,11 @@ html[data-theme="dark"] .bk-send{box-shadow:0 0 0 10px #132634,0 14px 30px rgba(
 @media (max-width:1100px){
   .fh-top .fh-contact{display:none}
   .fh-top .fh-in{justify-content:center;gap:12px}
-  header.fh::before,header.fh.is-scrolled::before{background:linear-gradient(180deg,#03273a,#011a29)!important;border-bottom:1px solid rgba(255,215,106,.3)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-  .fh-brand img{filter:drop-shadow(0 4px 12px rgba(0,0,0,.45)) brightness(1.12)}
-  .fh-burger,header.fh.is-scrolled .fh-burger{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
-  .fh-burger span,header.fh.is-scrolled .fh-burger span{background:#fff}
   header.fh .fh-langbtn{border:0;color:#023047;font-weight:800;background:linear-gradient(135deg,#FFD76A,#FFB703 55%,#E09E00)}
+  html[data-theme="dark"] header.fh::before,html[data-theme="dark"] header.fh.is-scrolled::before{background:linear-gradient(180deg,#03273a,#011a29)!important;border-bottom:1px solid rgba(255,215,106,.3)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html[data-theme="dark"] .fh-brand img{filter:drop-shadow(0 4px 12px rgba(0,0,0,.45)) brightness(1.12)}
+  html[data-theme="dark"] .fh-burger,html[data-theme="dark"] header.fh.is-scrolled .fh-burger{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+  html[data-theme="dark"] .fh-burger span,html[data-theme="dark"] header.fh.is-scrolled .fh-burger span{background:#fff}
 }
 
 /* Language button keeps its amber pill (and readable label) after scrolling */
