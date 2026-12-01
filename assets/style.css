@@ -1396,11 +1396,8 @@ html[data-theme="dark"] .bk-send{box-shadow:0 0 0 10px #132634,0 14px 30px rgba(
    (inspired by national tourism-board headers)
    ========================================================= */
 .fh-top{background:#010f19;border-bottom:1px solid rgba(255,215,106,.18)}
-.fh-msg{margin:0;font:600 12.5px/1.3 var(--fh-font);letter-spacing:.05em;color:#FFD76A;text-align:center}
 @media (min-width:1101px){
   .fh-top .fh-in{position:relative;min-height:38px}
-  .fh-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
-  .fh-top .fh-mail,.fh-top .fh-sep{display:none}
   header.fh::before,header.fh.is-scrolled::before{background:linear-gradient(180deg,#03273a 0%,#011a29 100%)!important;border-bottom:1px solid rgba(255,215,106,.32)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 12px 34px rgba(0,0,0,.28)}
   .fh-wrap{position:relative;display:block;max-width:1240px;height:128px;padding:0}
   header.fh.is-scrolled .fh-wrap{padding:0}
@@ -1429,7 +1426,6 @@ html[data-theme="dark"] .bk-send{box-shadow:0 0 0 10px #132634,0 14px 30px rgba(
 @media (max-width:1100px){
   .fh-top .fh-contact{display:none}
   .fh-top .fh-in{justify-content:center;gap:12px}
-  .fh-msg{flex:1;font-size:11.5px;text-align:left}
   header.fh::before,header.fh.is-scrolled::before{background:linear-gradient(180deg,#03273a,#011a29)!important;border-bottom:1px solid rgba(255,215,106,.3)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .fh-brand img{filter:drop-shadow(0 4px 12px rgba(0,0,0,.45)) brightness(1.12)}
   .fh-burger,header.fh.is-scrolled .fh-burger{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
