@@ -83,3 +83,13 @@ html[data-theme="dark"] .bx{--bx-navy:#e8f1f6;--bx-card:#132634;--bx-ink:#dfe8ee
 .wp-cta-box p{color:rgba(255,255,255,.85)}
 .wp-cta-box .tp-btn{text-decoration:none;display:inline-flex}
 html[data-theme="dark"] .wp-article h2,html[data-theme="dark"] .wp-article h3,html[data-theme="dark"] .wp-article .pregunta{color:#fff}
+
+/* Mobile: tables must stay inside the column and scroll sideways when wide */
+.tp-layout>*,.tp-main,.ar-body{min-width:0}
+.bx-table-wrap{max-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media (max-width:640px){
+  .bx-table{min-width:0}
+  .bx-table th,.bx-table td{padding:12px 12px;font-size:.95rem}
+  .bx-table tbody th{width:36%;font-size:.7rem;letter-spacing:.06em}
+  .bx-table:has(thead th:nth-child(3)){min-width:480px}
+}
