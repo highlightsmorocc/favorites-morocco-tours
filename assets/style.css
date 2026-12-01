@@ -1432,3 +1432,7 @@ html[data-theme="dark"] .bk-send{box-shadow:0 0 0 10px #132634,0 14px 30px rgba(
   .fh-burger span,header.fh.is-scrolled .fh-burger span{background:#fff}
   header.fh .fh-langbtn{border:0;color:#023047;font-weight:800;background:linear-gradient(135deg,#FFD76A,#FFB703 55%,#E09E00)}
 }
+
+/* Language button keeps its amber pill (and readable label) after scrolling */
+header.fh.is-scrolled .fh-langbtn,header.fh.is-scrolled .fh-langbtn span{color:#023047}
+header.fh.is-scrolled .fh-langbtn{border:0;background:linear-gradient(135deg,#FFD76A,#FFB703 55%,#E09E00)}
