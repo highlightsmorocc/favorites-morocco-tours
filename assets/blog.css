@@ -93,3 +93,5 @@ html[data-theme="dark"] .wp-article h2,html[data-theme="dark"] .wp-article h3,ht
   .bx-table tbody th{width:36%;font-size:.7rem;letter-spacing:.06em}
   .bx-table:has(thead th:nth-child(3)){min-width:480px}
 }
+
+.bx-list{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}.bx-list li{padding:14px 16px;border-radius:14px;background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.25);line-height:1.6}.bx-list b{color:inherit}.ar-body h3{font-size:1.2rem;margin:22px 0 8px}
