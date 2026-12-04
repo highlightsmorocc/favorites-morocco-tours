@@ -97,6 +97,17 @@
     });
   });
 
+
+  h.querySelectorAll('.fh-gl').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth > 1100) return;
+      e.preventDefault();
+      var g = a.parentElement, open = !g.classList.contains('is-open');
+      g.classList.toggle('is-open', open);
+      a.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
   nav.querySelectorAll('a').forEach(function (a) {
     a.addEventListener('click', function () {
       var f = a.getAttribute('data-filter');
