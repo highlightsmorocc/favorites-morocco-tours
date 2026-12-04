@@ -299,6 +299,10 @@ header.fh.is-scrolled .fh-brand img{height:54px}
 .fh-sub small{display:block;font:400 12px/1.35 var(--fh-font);color:var(--fh-muted);margin-top:2px}
 .fh-sub .fh-ext{width:13px;height:13px;margin-left:auto;opacity:.35;flex-shrink:0}
 .fh-sub .fh-more{margin-top:6px;padding-top:6px;border-top:1px solid var(--fh-line)}
+.fh-sub .fh-gh{margin:4px 0 2px}.fh-sub .fh-gh+li,.fh-sub li:not(.fh-gh)+.fh-gh{}.fh-sub .fh-gh:not(:first-child){margin-top:8px;padding-top:8px;border-top:1px solid var(--fh-line)}
+.fh-sub .fh-gh a{display:flex;justify-content:space-between;padding:6px 12px;font:700 11px/1 var(--fh-font);letter-spacing:.18em;text-transform:uppercase;color:#B76E00}
+.fh-sub .fh-gh a:hover{background:transparent;color:var(--fh-navy)}
+html[data-theme="dark"] .fh-sub .fh-gh a{color:#FFB703}
 
 /* CTA — pill with gradient border, shine and rotating arrow */
 .fh-cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:8px 8px 8px 24px;border-radius:999px;font:600 14px/1 var(--fh-font-nav);letter-spacing:.1em;text-transform:uppercase;color:var(--fh-navy);text-decoration:none;white-space:nowrap;background:linear-gradient(var(--fh-amber),var(--fh-amber)) padding-box,linear-gradient(135deg,var(--fh-amber-l),var(--fh-amber-d)) border-box;border:2px solid transparent;box-shadow:0 10px 30px rgba(224,158,0,.28);overflow:hidden;flex-shrink:0;transition:var(--fh-ease)}
