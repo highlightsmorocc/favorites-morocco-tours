@@ -1460,3 +1460,11 @@ html[data-theme="dark"] .bk-send{box-shadow:0 0 0 10px #132634,0 14px 30px rgba(
 /* Language button keeps its amber pill (and readable label) after scrolling */
 header.fh.is-scrolled .fh-langbtn,header.fh.is-scrolled .fh-langbtn span{color:#023047}
 header.fh.is-scrolled .fh-langbtn{border:0;background:linear-gradient(135deg,#FFD76A,#FFB703 55%,#E09E00)}
+
+/* contact section: keep content inside the card on small screens */
+.contact .wrap>*{min-width:0}
+.cline>span:last-child{min-width:0}
+.cline b{overflow-wrap:anywhere}
+.contact h2{overflow-wrap:break-word}
+.form input,.form select,.form textarea{min-width:0;max-width:100%;box-sizing:border-box}
+@media (max-width:560px){.glass{padding:1.2rem}.cline{padding:.9rem 1rem;gap:.8rem}.cline b{font-size:.84rem;letter-spacing:0}}
