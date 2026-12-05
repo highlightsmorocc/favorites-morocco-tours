@@ -1,3 +1,14 @@
+
+/* Google Tag Manager / GA4 events (dataLayer) */
+window.dataLayer = window.dataLayer || [];
+function fmtTrack(ev, params) { var o = { event: ev }; for (var k in params) o[k] = params[k]; window.dataLayer.push(o); }
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("a[href]") : null; if (!a) return;
+  var h = a.getAttribute("href");
+  if (h.indexOf("wa.me/") > -1 || h.indexOf("whatsapp.com") > -1) fmtTrack("whatsapp_click", { link_url: h.split("?")[0], page_path: location.pathname });
+  else if (h.indexOf("tel:") === 0) fmtTrack("phone_click", { page_path: location.pathname });
+  else if (h.indexOf("mailto:") === 0) fmtTrack("email_click", { page_path: location.pathname });
+}, true);
 (function () {
   var WA = "212786278943";
   var header = document.querySelector("header.site");
@@ -430,7 +441,7 @@
     data.page = location.href; data.language = lang.toUpperCase();
     fetch("https://formsubmit.co/ajax/" + FS, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error("fail"); }); })
-      .then(function () { bk.querySelector(".bk-form-wrap").hidden = true; bk.querySelector(".bk-done").hidden = false; form.reset(); toast("ok", t.ok, t.ok2); })
+      .then(function () { fmtTrack("generate_lead", { form_name: "booking", tour_name: data.tour || "", language: lang }); bk.querySelector(".bk-form-wrap").hidden = true; bk.querySelector(".bk-done").hidden = false; form.reset(); toast("ok", t.ok, t.ok2); })
       .catch(function () {
         err.textContent = t.fail; err.hidden = false; toast("bad", t.failT, t.fail);
         var body = ["name", "email", "phone", "arrival", "tour", "adults", "children", "message"].map(function (k) { return k + ": " + (data[k] || ""); }).join("\n");
@@ -456,6 +467,7 @@
       fetch("https://formsubmit.co/ajax/" + FS, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error("fail"); }); })
         .then(function () {
+          fmtTrack("generate_lead", { form_name: pf.classList.contains("ct-form") ? "contact" : "trip_request", language: lang });
           toast("ok", t.ok, t.ok2);
           pf.innerHTML = '<div class="pf-done"><div class="bk-done-ico">' + ico.check + '</div><h3>' + t.ok + '</h3><p>' + t.ok2 + '</p></div>';
         })
