@@ -1468,3 +1468,15 @@ header.fh.is-scrolled .fh-langbtn{border:0;background:linear-gradient(135deg,#FF
 .contact h2{overflow-wrap:break-word}
 .form input,.form select,.form textarea{min-width:0;max-width:100%;box-sizing:border-box}
 @media (max-width:560px){.glass{padding:1.2rem}.cline{padding:.9rem 1rem;gap:.8rem}.cline b{font-size:.84rem;letter-spacing:0}}
+
+/* Activities dropdown: more compact on desktop */
+@media (min-width:1101px){
+  .fh-sub:has(.fh-grp){min-width:260px;max-width:300px;padding:6px}
+  .fh-grp a:not(.fh-gl){padding:6px 9px;gap:10px;border-radius:10px}
+  .fh-grp .fh-ico{width:30px;height:30px;border-radius:9px}
+  .fh-grp .fh-ico svg{width:15px;height:15px}
+  .fh-grp strong{font-size:13px;line-height:1.2}
+  .fh-grp small{font-size:11px;line-height:1.3;margin-top:1px}
+  .fh-sub .fh-gl{padding:6px 9px 4px;font-size:10px}
+  .fh-sub .fh-grp+.fh-grp{margin-top:4px;padding-top:4px}
+}
