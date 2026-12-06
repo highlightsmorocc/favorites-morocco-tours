@@ -1513,3 +1513,13 @@ html[data-theme=dark] .rv-score,html[data-theme=dark] .rv-card p,html[data-theme
 html[data-theme=dark] .rv-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
 @media(max-width:560px){.rv{padding:40px 0 36px}.rv-card{flex-basis:280px;padding:18px}.rv-track{animation-duration:70s}}
 @media(prefers-reduced-motion:reduce){.rv-track{animation:none}.rv-marq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.rv-card[aria-hidden=true]{display:none}}
+
+/* Activities dropdown: Marrakech left, Merzouga right (desktop) */
+@media (min-width:1101px){
+  .fh-sub:has(.fh-grp){display:grid;grid-template-columns:1fr 1fr;gap:0 6px;width:600px;min-width:0;max-width:none;padding:8px}
+  .fh-sub:has(.fh-grp) .fh-grp+.fh-grp{margin-top:0;padding-top:0;border-top:0;border-left:1px solid var(--fh-line);padding-left:6px}
+}
+@media (min-width:1101px){
+  .has-sub:has(>.fh-sub .fh-grp)>.fh-sub{left:auto;right:-70px;transform:translate(0,8px)}
+  .has-sub:has(>.fh-sub .fh-grp):hover>.fh-sub,.has-sub:has(>.fh-sub .fh-grp):focus-within>.fh-sub{transform:translate(0,0)}
+}
