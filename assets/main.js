@@ -527,3 +527,63 @@ document.addEventListener("click", function (e) {
   });
   bar.appendChild(b); sync();
 })();
+
+/* Favorites Morocco Tours - turn guide readers into enquiries (ic-)
+   Most search clicks land on guides (clothing, alcohol, movies...), where the only
+   booking prompt sat at the very end. This adds a short tour offer inside the article
+   and pre-fills every bare WhatsApp link with the page the visitor came from. */
+(function () {
+  var WA = "212786278943";
+  var lang = (document.documentElement.lang || "en").slice(0, 2);
+  var T = {
+    en: { tag: "Private tours", h: "Visiting Morocco? See it with a local driver-guide", p: "Private tours from Marrakech, Fes, Casablanca or Tangier, built around your dates. Free itinerary and price within 24 hours, no commitment.",
+          wa: "Ask on WhatsApp", q: "Get a free quote", h2: "Ready to plan your trip?", p2: "Send us your dates and group size. We reply with a tailor-made itinerary today.",
+          msg: "Hello Favorites Morocco Tours! I saw \"{t}\" on your website and I'd like a quote for a private tour.\nDates:\nNumber of people:\nStarting city:" },
+    es: { tag: "Tours privados", h: "¿Viajas a Marruecos? Descúbrelo con chófer y guía local", p: "Tours privados desde Marrakech, Fez, Casablanca o Tánger, a tu medida y en tus fechas. Itinerario y precio gratis en 24 horas, sin compromiso.",
+          wa: "Preguntar por WhatsApp", q: "Pedir presupuesto gratis", h2: "¿Listo para organizar tu viaje?", p2: "Dinos tus fechas y cuántos sois. Te respondemos hoy con un itinerario a medida.",
+          msg: "¡Hola Favorites Morocco Tours! He visto \"{t}\" en vuestra web y me gustaría un presupuesto para un tour privado.\nFechas:\nNúmero de personas:\nCiudad de inicio:" },
+    pt: { tag: "Tours privados", h: "Vai a Marrocos? Conheça com motorista e guia local", p: "Tours privados a partir de Marraquexe, Fez, Casablanca ou Tânger, nas suas datas. Roteiro e preço grátis em 24 horas, sem compromisso.",
+          wa: "Perguntar no WhatsApp", q: "Pedir orçamento grátis", h2: "Pronto para planejar a viagem?", p2: "Envie as datas e o número de pessoas. Respondemos hoje com um roteiro sob medida.",
+          msg: "Olá Favorites Morocco Tours! Vi \"{t}\" no site de vocês e gostaria de um orçamento para um tour privado.\nDatas:\nNúmero de pessoas:\nCidade de início:" },
+    it: { tag: "Tour privati", h: "Vai in Marocco? Scoprilo con autista e guida locale", p: "Tour privati da Marrakech, Fes, Casablanca o Tangeri, sulle tue date. Itinerario e prezzo gratuiti in 24 ore, senza impegno.",
+          wa: "Chiedi su WhatsApp", q: "Preventivo gratuito", h2: "Pronto a organizzare il viaggio?", p2: "Inviaci date e numero di persone. Ti rispondiamo oggi con un itinerario su misura.",
+          msg: "Ciao Favorites Morocco Tours! Ho visto \"{t}\" sul vostro sito e vorrei un preventivo per un tour privato.\nDate:\nNumero di persone:\nCittà di partenza:" }
+  }[lang] || null;
+  if (!T) return;
+
+  var h1 = document.querySelector("h1");
+  var title = ((h1 && h1.textContent) || document.title.split(/\s[|–-]\s/)[0] || "").replace(/\s+/g, " ").trim().slice(0, 90);
+  var waHref = "https://wa.me/" + WA + "?text=" + encodeURIComponent(T.msg.replace("{t}", title));
+
+  // Bare WhatsApp links -> pre-filled message that names the page.
+  document.querySelectorAll('a[href^="https://wa.me/' + WA + '"]').forEach(function (a) {
+    var h = a.getAttribute("href");
+    if (h.indexOf("?") === -1 && !a.closest("[data-wa]")) a.setAttribute("href", waHref);
+  });
+
+  var art = document.querySelector("article.ar-body");
+  if (!art) return;
+  var hs = Array.prototype.filter.call(art.querySelectorAll("h2"), function (h) { return !h.closest("aside, .wp-cta-box, .tp-cta, .tp-faq"); });
+  if (hs.length < 4) return;
+
+  var waSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+  function card(h, p, slim) {
+    var el = document.createElement("aside");
+    el.className = "ic-card" + (slim ? " ic-card--slim" : "");
+    el.setAttribute("aria-label", T.tag);
+    el.innerHTML = (slim ? "" : '<span class="ic-tag">' + T.tag + "</span>") +
+      '<p class="ic-h">' + h + '</p><p class="ic-p">' + p + "</p>" +
+      '<div class="ic-btns"><a class="ic-btn ic-btn--wa" href="' + waHref + '" target="_blank" rel="noopener">' + waSvg + "<span>" + T.wa + "</span></a>" +
+      '<a class="ic-btn ic-btn--q" href="#" data-book="">' + T.q + "</a></div>";
+    return el;
+  }
+  hs[2].parentNode.insertBefore(card(T.h, T.p, false), hs[2]);
+  if (hs.length >= 8) {
+    var k = Math.floor(hs.length * 0.66);
+    if (k > 4) hs[k].parentNode.insertBefore(card(T.h2, T.p2, true), hs[k]);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".ic-card a") : null;
+    if (b) fmtTrack("inline_cta_click", { cta: b.classList.contains("ic-btn--wa") ? "whatsapp" : "quote", page_path: location.pathname });
+  }, true);
+})();
