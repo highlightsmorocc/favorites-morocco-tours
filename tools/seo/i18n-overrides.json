@@ -1,0 +1,15 @@
+{
+  "_doc": "Manual decisions for tools/seo/sync_i18n.py. 'groups' are translation sets that win over what the pages declare. 'standalone' pages are kept out of any translation set (no translation of the same topic exists). Paths are site paths.",
+  "groups": [
+    {
+      "en": "/morocco-tours-december-best-places-holiday-guide/",
+      "es": "/es/tours-por-marruecos-en-diciembre/",
+      "pt": "/pt/tours-pelo-marrocos-em-dezembro/",
+      "it": "/it/tour-in-marocco-a-dicembre/"
+    }
+  ],
+  "standalone": [
+    "/es/morocco-tours-december-best-places-and-holiday-guide/",
+    "/es/marrakech-de-noch/"
+  ]
+}
