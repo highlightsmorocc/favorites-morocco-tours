@@ -1545,3 +1545,12 @@ html[data-theme=dark] .rv-card{background:rgba(255,255,255,.06);border-color:rgb
   .has-sub:has(>.fh-sub .fh-grp)>.fh-sub{left:auto;right:-70px;transform:translate(0,8px)}
   .has-sub:has(>.fh-sub .fh-grp):hover>.fh-sub,.has-sub:has(>.fh-sub .fh-grp):focus-within>.fh-sub{transform:translate(0,0)}
 }
+
+/* Comparison tables: visible tour links, row titles wrap on phones */
+.tp-table a,.bx-table a,.ar-sec>p a:not([class]){color:var(--gold-3);font-weight:700;text-decoration:underline;text-decoration-color:rgba(168,111,0,.35);text-underline-offset:3px;transition:var(--ease)}
+.tp-table a:hover,.bx-table a:hover,.ar-sec>p a:not([class]):hover{color:var(--ink);text-decoration-color:var(--gold)}
+html[data-theme="dark"] .ar-sec>p a:not([class]),html[data-theme="dark"] .tp-table a,html[data-theme="dark"] .bx-table a{color:var(--gold)}
+html[data-theme="dark"] .ar-sec>p a:not([class]):hover,html[data-theme="dark"] .tp-table a:hover,html[data-theme="dark"] .bx-table a:hover{color:#fff}
+.wp-article .bx-chips a{color:var(--ink);text-decoration:none}
+html[data-theme="dark"] .wp-article .bx-chips a{color:#fff}
+@media (max-width:640px){.dp-sec .tp-table tbody th{white-space:normal;min-width:120px}.dp-sec .tp-table th,.dp-sec .tp-table td{padding:12px}}
