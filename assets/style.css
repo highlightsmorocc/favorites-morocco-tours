@@ -1580,3 +1580,20 @@ html[data-theme="dark"] .wp-article .bx-chips a{color:#fff}
 html[data-theme="dark"] .tp-quick a{color:var(--gold)}
 .wp-article>.tp-quick{margin-bottom:28px}
 .wp-article>.tp-quick p{margin:0}
+
+/* Language menu: compact list with small flags and names only */
+.fh-langmenu{min-width:168px;padding:6px;border-radius:14px}
+.fh-langmenu::before{left:18px;right:18px}
+.fh-langmenu a{gap:10px;padding:8px 10px;border-radius:10px}
+.fh-langmenu .fh-flag{width:26px;height:26px;border-radius:8px}
+.fh-langmenu .fh-flag svg{width:18px;height:12px}
+.fh-langmenu a strong{font-size:13.5px}
+.fh-langmenu a small,.fh-langmenu a[aria-current] small{display:none}
+.fh-langmenu a[aria-current]::after{width:16px;height:16px}
+@media (max-width:1100px){.fh-langmenu a{min-height:44px}}
+
+/* First dropdown (About): start at its own menu item so it never leaves the screen */
+@media (min-width:1101px){
+  .fh-menu>.has-sub:first-child>.fh-sub{left:0;transform:translate(0,10px)}
+  .fh-menu>.has-sub:first-child:hover>.fh-sub,.fh-menu>.has-sub:first-child:focus-within>.fh-sub{transform:none}
+}
