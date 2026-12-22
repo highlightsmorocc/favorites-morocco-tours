@@ -12,36 +12,42 @@
       "es": "/es/que-ropa-llevar-a-marruecos/",
       "pt": "/pt/o-que-vestir-no-marrocos/",
       "it": "/it/cosa-indossare-in-marocco/"
+    },
+    {
+      "en": "/morocco-during-ramadan/",
+      "es": "/es/marruecos-en-ramadan/",
+      "pt": "/pt/marrocos-no-ramada/",
+      "it": "/it/marocco-durante-il-ramadan/"
+    },
+    {
+      "en": "/morocco-at-easter/",
+      "es": "/es/marruecos-en-semana-santa/",
+      "pt": "/pt/marrocos-na-pascoa/",
+      "it": "/it/marocco-a-pasqua/"
+    },
+    {
+      "en": "/trip-to-morocco-from-mexico/",
+      "es": "/es/viaje-a-marruecos-desde-mexico/",
+      "pt": "/pt/viagem-ao-marrocos-saindo-do-mexico/",
+      "it": "/it/viaggio-in-marocco-dal-messico/"
+    },
+    {
+      "en": "/marrakech-at-night/",
+      "es": "/es/marrakech-de-noch/",
+      "pt": "/pt/marrakech-a-noite/",
+      "it": "/it/marrakech-di-notte/"
+    },
+    {
+      "en": "/morocco-holiday-september-guide-to-weather/",
+      "es": "/es/marruecos-en-septiembre/",
+      "pt": "/pt/marrocos-em-setembro-clima-e-dicas/",
+      "it": "/it/marocco-a-settembre-meteo-e-consigli/"
     }
   ],
   "standalone": [
-    "/es/morocco-tours-december-best-places-and-holiday-guide/",
-    "/es/marrakech-de-noch/",
-    "/es/viaje-a-marruecos-desde-mexico/",
-    "/es/marruecos-en-semana-santa/",
-    "/morocco-during-ramadan/"
+    "/es/morocco-tours-december-best-places-and-holiday-guide/"
   ],
   "nearest": {
-    "/morocco-during-ramadan/": {
-      "es": "/es/marruecos-religion/",
-      "pt": "/pt/religiao-no-marrocos/",
-      "it": "/it/religione-in-marocco/"
-    },
-    "/es/marruecos-en-semana-santa/": {
-      "en": "/morocco-itinerary/",
-      "pt": "/pt/roteiro-pelo-marrocos/",
-      "it": "/it/itinerario-in-marocco/"
-    },
-    "/es/viaje-a-marruecos-desde-mexico/": {
-      "en": "/morocco-tour-packages/",
-      "pt": "/pt/pacotes-turisticos-para-o-marrocos/",
-      "it": "/it/pacchetti-viaggio-marocco/"
-    },
-    "/es/marrakech-de-noch/": {
-      "en": "/things-to-do-in-marrakech/",
-      "pt": "/pt/o-que-fazer-em-marrakech/",
-      "it": "/it/cosa-fare-a-marrakech/"
-    },
     "/es/desierto-de-agafay-paseo-en-quad-y-camello/": {
       "en": "/agafay-desert-quad-bike-and-camel-ride/",
       "pt": "/pt/passeio-no-deserto-de-agafay-quadriciclo-e-camelo/",
@@ -69,15 +75,6 @@
     },
     "/it/guida-di-viaggio-di-marrakech/": {
       "es": "/es/vacaciones-en-marrakech/"
-    },
-    "/morocco-holiday-september-guide-to-weather/": {
-      "es": "/es/tiempo-en-marruecos/"
-    },
-    "/pt/marrocos-em-setembro-clima-e-dicas/": {
-      "es": "/es/tiempo-en-marruecos/"
-    },
-    "/it/marocco-a-settembre-meteo-e-consigli/": {
-      "es": "/es/tiempo-en-marruecos/"
     }
   }
 }

@@ -405,6 +405,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/honeymoon-in-morocco/"/>
   </url>
   <url>
+    <loc>https://favoritesmoroccotours.com/pt/marrakech-a-noite/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/marrakech-at-night/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/marrakech-de-noch/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/marrakech-a-noite/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/marrakech-di-notte/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/marrakech-at-night/"/>
+  </url>
+  <url>
     <loc>https://favoritesmoroccotours.com/pt/marrakech-capital-do-marrocos/</loc>
     <lastmod>2026-11-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/marrakech-capital/"/>
@@ -489,6 +498,7 @@
     <loc>https://favoritesmoroccotours.com/pt/marrocos-em-setembro-clima-e-dicas/</loc>
     <lastmod>2026-11-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/morocco-holiday-september-guide-to-weather/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/marruecos-en-septiembre/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/marrocos-em-setembro-clima-e-dicas/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/marocco-a-settembre-meteo-e-consigli/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/morocco-holiday-september-guide-to-weather/"/>
@@ -501,6 +511,24 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/marrocos-guia-completo/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/marocco-guida-completa/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/morocco/"/>
+  </url>
+  <url>
+    <loc>https://favoritesmoroccotours.com/pt/marrocos-na-pascoa/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/morocco-at-easter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/marruecos-en-semana-santa/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/marrocos-na-pascoa/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/marocco-a-pasqua/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/morocco-at-easter/"/>
+  </url>
+  <url>
+    <loc>https://favoritesmoroccotours.com/pt/marrocos-no-ramada/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/morocco-during-ramadan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/marruecos-en-ramadan/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/marrocos-no-ramada/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/marocco-durante-il-ramadan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/morocco-during-ramadan/"/>
   </url>
   <url>
     <loc>https://favoritesmoroccotours.com/pt/melhor-epoca-para-visitar-marrakech/</loc>
@@ -1571,6 +1599,15 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/turismo-no-marrocos/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/turismo-in-marocco/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/tourism-in-morocco/"/>
+  </url>
+  <url>
+    <loc>https://favoritesmoroccotours.com/pt/viagem-ao-marrocos-saindo-do-mexico/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/trip-to-morocco-from-mexico/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/viaje-a-marruecos-desde-mexico/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/viagem-ao-marrocos-saindo-do-mexico/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/viaggio-in-marocco-dal-messico/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/trip-to-morocco-from-mexico/"/>
   </url>
   <url>
     <loc>https://favoritesmoroccotours.com/pt/viagem-ao-marrocos/</loc>
