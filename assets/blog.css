@@ -106,3 +106,9 @@ html[data-theme="dark"] .wp-article h2,html[data-theme="dark"] .wp-article h3,ht
 #morocco-live-date{min-height:1.6em;font-size:1.05rem}
 #morocco-live-date::first-letter{text-transform:uppercase}
 .morocco-time-box .timezone-label{margin-top:10px;font-size:.92rem;color:rgba(255,255,255,.82)}
+
+/* Guides with visible in-text links and more air after tables/steps (add class bx-guide to the article) */
+.bx-guide p a,.bx-guide td a,.bx-guide tbody th a,.bx-guide .bx-list a{color:#9a5b00;font-weight:700;text-decoration:underline;text-underline-offset:3px;transition:all .3s ease}
+.bx-guide p a:hover,.bx-guide td a:hover,.bx-guide tbody th a:hover,.bx-guide .bx-list a:hover{color:var(--bx-navy)}
+.bx-guide .bx-table-wrap+p,.bx-guide .bx-steps+p,.bx-guide .bx-check+p{margin-top:18px}
+html[data-theme="dark"] .bx-guide p a,html[data-theme="dark"] .bx-guide td a,html[data-theme="dark"] .bx-guide tbody th a,html[data-theme="dark"] .bx-guide .bx-list a{color:var(--bx-amber)}
