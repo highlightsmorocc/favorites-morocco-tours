@@ -1,0 +1,22 @@
+name: Notify Bing (IndexNow)
+# Runs once GitHub Pages has published a change, so the pages are already live.
+on:
+  page_build:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Pages to submit
+        type: choice
+        options: [changed, all]
+        default: all
+permissions:
+  contents: read
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: python3 tools/seo/indexnow.py --${{ inputs.scope || 'changed' }}

@@ -1571,3 +1571,12 @@ html[data-theme="dark"] .ar-sec>p a:not([class]):hover,html[data-theme="dark"] .
 .wp-article .bx-chips a{color:var(--ink);text-decoration:none}
 html[data-theme="dark"] .wp-article .bx-chips a{color:#fff}
 @media (max-width:640px){.dp-sec .tp-table tbody th{white-space:normal;min-width:120px}.dp-sec .tp-table th,.dp-sec .tp-table td{padding:12px}}
+
+/* Quick answer on tour hubs and the about page */
+.dp-quick{max-width:1180px;margin:0 auto;padding:40px 24px 0}
+.dp-quick+.dp-sec{padding-top:56px}
+.dp-quick .tp-quick p{max-width:96ch}
+.tp-quick a{color:var(--gold-3);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+html[data-theme="dark"] .tp-quick a{color:var(--gold)}
+.wp-article>.tp-quick{margin-bottom:28px}
+.wp-article>.tp-quick p{margin:0}
