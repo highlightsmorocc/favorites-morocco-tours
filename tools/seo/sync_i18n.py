@@ -9,12 +9,16 @@ What it does, on every index.html of the site:
    tools/seo/i18n-overrides.json holds the manual decisions that win over the pages.
 2. Rewrites the <link rel="alternate" hreflang> block in <head> so every page lists
    the same, reciprocal set, itself included, plus x-default (the English page).
-3. Points the header language switcher of each page at its real translation
-   (a plain <a href>, so crawlers follow it) instead of the language's blog or home.
+3. Points the language links of each page (header switcher and footer "Languages") at
+   its real translation (a plain <a href>, so crawlers follow it) instead of the
+   language's blog or home. A page with no translation links to the closest page listed
+   under "nearest" in i18n-overrides.json, and the header menu says it is a similar page.
 4. Removes leftover WordPress documents pasted inside the article body
    (<!DOCTYPE>, <html>, <head> with a second canonical, <body>).
 5. Writes one sitemap per language (sitemap-en.xml, sitemap-es.xml, sitemap-pt.xml,
    sitemap-it.xml) with hreflang alternates, and sitemap.xml as their sitemap index.
+6. Points links inside a page at the version in the page's own language, when the target
+   has one, so a reader of a Spanish article is not sent to an English page.
 
 Redirect stubs (meta refresh), noindex pages and pages whose canonical points to
 another URL are left out of the sets and the sitemaps.
@@ -25,6 +29,7 @@ Usage:
 """
 import collections, json, os, re, subprocess, sys
 from datetime import date
+from urllib.parse import urljoin
 from xml.etree import ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -155,6 +160,13 @@ def build_groups(pages, overrides):
 
 # ------------------------------------------------------------- page rewrite
 SWITCH_RE = re.compile(r'(<ul class="fh-langmenu".*?</ul>)', re.S)
+FOOTER_LANGS_RE = re.compile(r'<ul>(?:<li><a href="[^"]*" hreflang="[a-z]{2}"[^>]*>[^<]*</a></li>)+</ul>')
+ITEM_RE = re.compile(r'<li><a href="[^"]*" hreflang="([a-z]{2})".*?</li>', re.S)
+LINK_RE = re.compile(r'(<a\b[^>]*?\bhref=")([^"]*)("[^>]*>)', re.I)
+VERSION_NOTE = {"en": "English version · EN", "es": "Versión en español · ES",
+                "pt": "Versão em português · PT", "it": "Versione italiana · IT"}
+SIMILAR_NOTE = {"en": "Similar page · EN", "es": "Página similar · ES",
+                "pt": "Página semelhante · PT", "it": "Pagina simile · IT"}
 
 
 def alt_block(group):
@@ -189,7 +201,7 @@ def clean_nested_documents(s):
     return head + body
 
 
-def rewrite(path, page, group):
+def rewrite(path, page, group, groups, nearest):
     s = page["src"]
     cut = s.find("</head>")
     head, rest = s[:cut], s[cut:]
@@ -207,14 +219,32 @@ def rewrite(path, page, group):
         head = head[:at] + ("" if head[:at].endswith("\n") else "\n") + block + head[at:]
     s = head + rest
 
-    def fix_switcher(m):
-        def repl(a):
-            h = a.group(2)
-            target = group.get(h)
-            return f'<a href="{target}" hreflang="{h}"' if target else a.group(0)
-        return re.sub(r'<a href="([^"]*)" hreflang="([a-z]{2})"', repl, m.group(1))
+    def fix_langs(m):
+        def item(li):
+            h, out = li.group(1), li.group(0)
+            target = group.get(h) or nearest.get(h)
+            if not target:
+                return out
+            out = re.sub(r'<a href="[^"]*"', f'<a href="{target}"', out, count=1)
+            old, new = VERSION_NOTE[h], SIMILAR_NOTE[h]
+            return out.replace(new, old) if h in group else out.replace(old, new)
+        return ITEM_RE.sub(item, m.group(0))
 
-    s = SWITCH_RE.sub(fix_switcher, s, count=1)
+    def fix_link(m):
+        if "hreflang=" in m.group(0):
+            return m.group(0)
+        url = urljoin(SITE + path, m.group(2))
+        target = groups.get(norm(url))
+        own = target and target.get(lang_of(path))
+        if not own or norm(url) == own:
+            return m.group(0)
+        tail = re.search(r"[?#].*$", url)
+        return m.group(1) + own + (tail.group(0) if tail else "") + m.group(3)
+
+    s = SWITCH_RE.sub(fix_langs, s, count=1)
+    s = FOOTER_LANGS_RE.sub(fix_langs, s)
+    cut = s.find("</head>")
+    s = s[:cut] + LINK_RE.sub(fix_link, s[cut:])
     return clean_nested_documents(s)
 
 
@@ -284,9 +314,19 @@ def run(check=False, lastmod_hint=None):
     pages = scan()
     groups = build_groups(pages, overrides)
 
+    nearest = overrides.get("nearest", {})
+    for p, targets in nearest.items():
+        for h, t in targets.items():
+            if p not in groups or t not in groups or lang_of(t) != h:
+                sys.exit(f"i18n-overrides.json: 'nearest' {p} -> {h} {t} is not a live page in that language")
+    for p, g in groups.items():
+        missing = [h for h in LANGS if h not in g and h not in nearest.get(p, {})]
+        if missing:
+            print(f"warning: {p} has no {'/'.join(missing)} version; add it to 'nearest' in i18n-overrides.json")
+
     changed = []
     for p, g in groups.items():
-        new = rewrite(p, pages[p], g)
+        new = rewrite(p, pages[p], g, groups, nearest.get(p, {}))
         if new != pages[p]["src"]:
             changed.append(p)
             if not check:
