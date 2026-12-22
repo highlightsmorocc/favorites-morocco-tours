@@ -95,3 +95,20 @@ html[data-theme="dark"] .wp-article h2,html[data-theme="dark"] .wp-article h3,ht
 }
 
 .bx-list{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}.bx-list li{padding:14px 16px;border-radius:14px;background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.25);line-height:1.6}.bx-list b{color:inherit}.ar-body h3{font-size:1.2rem;margin:22px 0 8px}
+
+/* empty corner cell of comparison tables (row labels column) */
+.bx-table thead td{background:#023047;border:0}
+
+/* Live Morocco clock (time pages, EN and ES) */
+.morocco-time-box{margin:28px 0;padding:32px 24px;border-radius:20px;text-align:center;color:#fff;background:linear-gradient(135deg,#023047,#0b4a6b);border:1px solid rgba(255,183,3,.35);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.morocco-time-box .time-box-label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.12em;color:#FFD76A}
+#morocco-live-time{margin:10px 0 6px;font-size:clamp(2.6rem,11vw,4.4rem);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+#morocco-live-date{min-height:1.6em;font-size:1.05rem}
+#morocco-live-date::first-letter{text-transform:uppercase}
+.morocco-time-box .timezone-label{margin-top:10px;font-size:.92rem;color:rgba(255,255,255,.82)}
+
+/* Guides with visible in-text links and more air after tables/steps (add class bx-guide to the article) */
+.bx-guide p a,.bx-guide td a,.bx-guide tbody th a,.bx-guide .bx-list a{color:#9a5b00;font-weight:700;text-decoration:underline;text-underline-offset:3px;transition:all .3s ease}
+.bx-guide p a:hover,.bx-guide td a:hover,.bx-guide tbody th a:hover,.bx-guide .bx-list a:hover{color:var(--bx-navy)}
+.bx-guide .bx-table-wrap+p,.bx-guide .bx-steps+p,.bx-guide .bx-check+p{margin-top:18px}
+html[data-theme="dark"] .bx-guide p a,html[data-theme="dark"] .bx-guide td a,html[data-theme="dark"] .bx-guide tbody th a,html[data-theme="dark"] .bx-guide .bx-list a{color:var(--bx-amber)}

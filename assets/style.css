@@ -763,6 +763,28 @@ footer.ff::after{content:"";position:absolute;right:-140px;top:-140px;width:420p
 .tp-faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--gold-3);font-size:1.2rem;transition:var(--ease)}
 .tp-faq details[open] summary::after{content:"\2212";background:var(--gold);color:var(--ink)}
 .tp-faq p{margin:0;padding:0 20px 20px;line-height:1.75;color:var(--txt)}
+/* Tour page guide sections (tp-text, tp-table, tp-tips) */
+.tp-layout>.tp-main{min-width:0}
+.tp-text p{margin:0 0 14px;line-height:1.75;color:var(--txt)}
+.tp-text a{color:var(--gold-3);font-weight:600;text-decoration:underline;text-decoration-color:rgba(168,111,0,.35);text-underline-offset:3px;transition:var(--ease)}
+.tp-text a:hover{color:var(--ink);text-decoration-color:var(--gold)}
+.tp-table-wrap{overflow-x:auto;margin:22px 0;border-radius:18px;border:1px solid rgba(2,48,71,.08);box-shadow:var(--shadow);background:#fff}
+.tp-table{width:100%;min-width:480px;border-collapse:collapse;font-size:.97rem}
+.tp-table th,.tp-table td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(2,48,71,.08);vertical-align:top;line-height:1.5}
+.tp-table thead th{background:var(--ink);color:#fff;font-family:var(--nav);font-weight:500;letter-spacing:.06em;font-size:.86rem;text-transform:uppercase}
+.tp-table tbody th{color:var(--ink);font-weight:700;white-space:nowrap}
+.tp-table tbody tr{transition:var(--ease)}
+.tp-table tbody tr:hover{background:var(--sand)}
+.tp-table tbody tr:last-child th,.tp-table tbody tr:last-child td{border-bottom:0}
+.tp-tips{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.tp-tips li{position:relative;padding:14px 16px 14px 44px;border-radius:14px;background:rgba(255,183,3,.08);border:1px solid var(--line);line-height:1.6;color:var(--txt);transition:var(--ease)}
+.tp-tips li:hover{transform:translateX(3px);border-color:var(--gold)}
+.tp-tips li::before{content:"";position:absolute;left:16px;top:21px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--amber-deep))}
+.tp-tips b{color:var(--ink)}
+html[data-theme="dark"] .tp-text p,html[data-theme="dark"] .tp-tips li,html[data-theme="dark"] .tp-table td{color:#d8e2e8}
+html[data-theme="dark"] .tp-table-wrap{background:#132634;border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .tp-table tbody th,html[data-theme="dark"] .tp-tips b{color:#fff}
+html[data-theme="dark"] .tp-table tbody tr:hover{background:rgba(255,255,255,.04)}
 .tp-aside{align-self:start}
 @media(min-width:1000px){.tp-aside{position:sticky;top:110px}}
 .tp-card{position:relative;border-radius:22px;padding:28px;color:#fff;background:linear-gradient(160deg,var(--ink-3),var(--ink-2));box-shadow:var(--shadow-lg);overflow:hidden}
@@ -1540,3 +1562,12 @@ html[data-theme=dark] .rv-card{background:rgba(255,255,255,.06);border-color:rgb
 .ic-btn--q{background:linear-gradient(135deg,var(--gold),var(--amber-deep));color:var(--ink)!important;box-shadow:0 8px 20px rgba(255,183,3,.3)}
 .ic-btn--q:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(255,183,3,.42)}
 @media (prefers-reduced-motion:reduce){.ic-card,.ic-btn{transition:none}.ic-card:hover,.ic-btn:hover{transform:none}}
+
+/* Comparison tables: visible tour links, row titles wrap on phones */
+.tp-table a,.bx-table a,.ar-sec>p a:not([class]){color:var(--gold-3);font-weight:700;text-decoration:underline;text-decoration-color:rgba(168,111,0,.35);text-underline-offset:3px;transition:var(--ease)}
+.tp-table a:hover,.bx-table a:hover,.ar-sec>p a:not([class]):hover{color:var(--ink);text-decoration-color:var(--gold)}
+html[data-theme="dark"] .ar-sec>p a:not([class]),html[data-theme="dark"] .tp-table a,html[data-theme="dark"] .bx-table a{color:var(--gold)}
+html[data-theme="dark"] .ar-sec>p a:not([class]):hover,html[data-theme="dark"] .tp-table a:hover,html[data-theme="dark"] .bx-table a:hover{color:#fff}
+.wp-article .bx-chips a{color:var(--ink);text-decoration:none}
+html[data-theme="dark"] .wp-article .bx-chips a{color:#fff}
+@media (max-width:640px){.dp-sec .tp-table tbody th{white-space:normal;min-width:120px}.dp-sec .tp-table th,.dp-sec .tp-table td{padding:12px}}

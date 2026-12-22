@@ -8,7 +8,8 @@ The old WordPress is still served on mail.favoritesmoroccotours.com (same cPanel
 2. Fetches each article from the WP REST API, downloads its images into assets/wp/.
 3. Builds the page from an existing article template (same header, footer, aside, styles).
 4. Replaces every old wp-content image URL in the site by the local copy.
-5. Adds the new pages to sitemap.xml.
+5. Runs tools/seo/sync_i18n.py: reciprocal hreflang, language switcher and the
+   per-language sitemaps (sitemap-en/es/pt/it.xml, indexed by sitemap.xml).
 """
 import html, json, math, os, re, sys, urllib.parse, urllib.request
 from datetime import date
@@ -310,16 +311,10 @@ def main():
                 changed += 1
     log(f"{changed} files with localized images")
 
-    # sitemap
-    sm = read("sitemap.xml")
-    add = ""
-    for b in built:
-        if f"<loc>{b['loc']}</loc>" in sm:
-            continue
-        links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{p}"/>' for l, p in sorted(b["alts"].items()))
-        add += f"  <url>\n    <loc>{b['loc']}</loc>\n    <lastmod>{b['lastmod']}</lastmod>{links}\n  </url>\n"
-    if add:
-        write("sitemap.xml", sm.replace("</urlset>", add + "</urlset>"))
+    # hreflang sets, language switcher and per-language sitemaps (sitemap.xml is the index)
+    sys.path.insert(0, rp("tools", "seo"))
+    import sync_i18n
+    sync_i18n.run(lastmod_hint={b["loc"].replace(SITE, "", 1): b["lastmod"] for b in built})
     write("migration/last-run.log", "\n".join(LOG) + "\n")
 
 
