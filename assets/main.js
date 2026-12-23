@@ -567,12 +567,22 @@ document.addEventListener("click", function (e) {
   if (hs.length < 4) return;
 
   var waSvg = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+  /* Links to the trip planner by number of days: [planner page, question, labels] */
+  var PLAN = {
+    en: ["/morocco-trip-planner/", "How many days do you have?", ["2–3 days", "4–5 days", "6–8 days", "9 days or more"]],
+    es: ["/es/planificador-de-viaje-a-marruecos/", "¿Cuántos días tienes?", ["2–3 días", "4–5 días", "6–8 días", "9 días o más"]],
+    pt: ["/pt/planejador-de-viagem-ao-marrocos/", "Quantos dias você tem?", ["2–3 dias", "4–5 dias", "6–8 dias", "9 dias ou mais"]],
+    it: ["/it/pianifica-il-tuo-viaggio-in-marocco/", "Quanti giorni hai?", ["2–3 giorni", "4–5 giorni", "6–8 giorni", "9 giorni o più"]]
+  }[lang];
+  var planHtml = '<p class="ic-ask">' + PLAN[1] + '</p><div class="pt-days">' + PLAN[2].map(function (d, i) {
+    return '<a href="' + PLAN[0] + "?days=" + [3, 4, 7, 10][i] + '">' + d + "</a>";
+  }).join("") + "</div>";
   function card(h, p, slim) {
     var el = document.createElement("aside");
     el.className = "ic-card" + (slim ? " ic-card--slim" : "");
     el.setAttribute("aria-label", T.tag);
     el.innerHTML = (slim ? "" : '<span class="ic-tag">' + T.tag + "</span>") +
-      '<p class="ic-h">' + h + '</p><p class="ic-p">' + p + "</p>" +
+      '<p class="ic-h">' + h + '</p><p class="ic-p">' + p + "</p>" + (slim ? "" : planHtml) +
       '<div class="ic-btns"><a class="ic-btn ic-btn--wa" href="' + waHref + '" target="_blank" rel="noopener">' + waSvg + "<span>" + T.wa + "</span></a>" +
       '<a class="ic-btn ic-btn--q" href="#" data-book="">' + T.q + "</a></div>";
     return el;
@@ -584,6 +594,6 @@ document.addEventListener("click", function (e) {
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest(".ic-card a") : null;
-    if (b) fmtTrack("inline_cta_click", { cta: b.classList.contains("ic-btn--wa") ? "whatsapp" : "quote", page_path: location.pathname });
+    if (b) fmtTrack("inline_cta_click", { cta: b.closest(".pt-days") ? "planner" : b.classList.contains("ic-btn--wa") ? "whatsapp" : "quote", page_path: location.pathname });
   }, true);
 })();

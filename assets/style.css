@@ -1597,3 +1597,18 @@ html[data-theme="dark"] .tp-quick a{color:var(--gold)}
   .fh-menu>.has-sub:first-child>.fh-sub{left:0;transform:translate(0,10px)}
   .fh-menu>.has-sub:first-child:hover>.fh-sub,.fh-menu>.has-sub:first-child:focus-within>.fh-sub{transform:none}
 }
+
+/* Trip planner links: "how many days do you have?" (home, all-tours page and guides) */
+.pt{max-width:1180px;margin:0 auto;padding:56px 24px 0}
+.pt-in{display:grid;gap:20px 40px;align-items:center;padding:clamp(24px,4vw,38px);border-radius:20px;color:#fff;background:linear-gradient(135deg,var(--ink),var(--ink-3));box-shadow:var(--shadow-lg)}
+.pt-in h2{margin:0 0 6px;font-size:clamp(1.4rem,3vw,1.9rem);color:#fff!important;text-align:left}
+.pt-in p{margin:0;color:rgba(255,255,255,.86)!important}
+.pt-days{display:flex;flex-wrap:wrap;gap:10px}
+.pt-days a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 calc(50% - 5px);min-height:48px;padding:11px 16px;border-radius:12px;background:#fff;border:1px solid rgba(2,48,71,.18);color:#023047!important;font-weight:700;font-size:.95rem;line-height:1.25;text-align:center;text-decoration:none!important;transition:var(--ease)}
+.pt-days a:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+.pt-days a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+html[data-theme="dark"] .ic-card:not(.ic-card--slim) .ic-p{color:#5B6B75!important}
+.ic-card .ic-ask{margin:0 0 10px!important;font-weight:700;color:var(--ink)!important}
+.ic-card .pt-days{margin-bottom:18px}
+@media (min-width:900px){.pt-in{grid-template-columns:1fr 1.1fr}}
+@media (prefers-reduced-motion:reduce){.pt-days a{transition:none}.pt-days a:hover{transform:none}}
