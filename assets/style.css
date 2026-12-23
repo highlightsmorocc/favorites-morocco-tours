@@ -1612,3 +1612,11 @@ html[data-theme="dark"] .ic-card:not(.ic-card--slim) .ic-p{color:#5B6B75!importa
 .ic-card .pt-days{margin-bottom:18px}
 @media (min-width:900px){.pt-in{grid-template-columns:1fr 1.1fr}}
 @media (prefers-reduced-motion:reduce){.pt-days a{transition:none}.pt-days a:hover{transform:none}}
+
+/* Advice signed by the company, on travel guides */
+.fmt-tip{margin:18px 0 28px;padding:20px 24px;border-radius:18px;background:linear-gradient(135deg,#023047,#0a4560);box-shadow:var(--shadow);color:#fff}
+.fmt-tip b{display:block;margin-bottom:6px;font-family:var(--nav);letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--gold-2)}
+.ar-body .fmt-tip p{margin:0;line-height:1.7;color:#fff}
+.ar-body .fmt-tip a{color:var(--gold-2);font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:all .3s ease}
+.ar-body .fmt-tip a:hover{color:#fff}
+.fw-text .fw-def{font-weight:600}
