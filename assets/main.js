@@ -73,6 +73,21 @@ document.addEventListener("click", function (e) {
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 })();
 
+/* Favorites Morocco Tours - trip planner link in the Tours menu, in the page's language */
+(function () {
+  var L = {
+    en: ["/morocco-trip-planner/", "Trip planner", "Find the tour that fits you"],
+    es: ["/es/planificador-de-viaje-a-marruecos/", "Planificador de viaje", "Encuentra el tour ideal para ti"],
+    pt: ["/pt/planejador-de-viagem-ao-marrocos/", "Planejador de viagem", "Encontre o tour ideal para você"],
+    it: ["/it/pianifica-il-tuo-viaggio-in-marocco/", "Pianifica il viaggio", "Trova il tour adatto a te"]
+  }[(document.documentElement.lang || "en").slice(0, 2)];
+  var more = document.querySelector("#fh-nav .fh-more");
+  if (!L || !more) return;
+  var li = document.createElement("li");
+  li.innerHTML = '<a href="' + L[0] + '"' + (location.pathname === L[0] ? ' aria-current="page"' : "") + '><span class="fh-ico"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"></path></svg></span><span><strong>' + L[1] + "</strong><small>" + L[2] + "</small></span></a>";
+  more.parentNode.insertBefore(li, more);
+})();
+
 /* Favorites Morocco Tours — premium header (fh-) */
 (function () {
   var h = document.getElementById('fh');
