@@ -1531,7 +1531,7 @@ html[data-theme=dark] .rv-card{background:rgba(255,255,255,.06);border-color:rgb
 .ic-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,var(--gold),var(--amber-deep))}
 .ic-card:hover{box-shadow:0 16px 40px rgba(2,48,71,.12);transform:translateY(-2px)}
 .ic-card--slim{background:linear-gradient(135deg,var(--ink),var(--ink-3));border-color:transparent}
-.ic-card--slim .ic-h{color:#fff!important}.ic-card--slim .ic-p{color:rgba(255,255,255,.82)!important}
+.ic-card.ic-card--slim .ic-h{color:#fff!important}.ic-card.ic-card--slim .ic-p{color:rgba(255,255,255,.82)!important}
 .ic-tag{display:inline-block;margin-bottom:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold-3)}
 .ic-card .ic-h{margin:0 0 6px!important;font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.5rem);line-height:1.25;font-weight:700;color:var(--ink)!important}
 .ic-card .ic-p{margin:0 0 16px!important;color:var(--muted)!important;font-size:.98rem;line-height:1.6}
