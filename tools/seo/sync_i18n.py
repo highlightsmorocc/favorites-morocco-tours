@@ -17,6 +17,7 @@ What it does, on every index.html of the site:
    (<!DOCTYPE>, <html>, <head> with a second canonical, <body>).
 5. Writes one sitemap per language (sitemap-en.xml, sitemap-es.xml, sitemap-pt.xml,
    sitemap-it.xml) with hreflang alternates, and sitemap.xml as their sitemap index.
+   sitemap_index.xml is a copy of it: Google still knows the site by that address.
 6. Points links inside a page at the version in the page's own language, when the target
    has one, so a reader of a Spanish article is not sent to an English page.
 
@@ -304,6 +305,8 @@ def sitemaps(groups, lastmod_hint=None):
                 f"    <lastmod>{max(lms[l])}</lastmod>", "  </sitemap>"]
     idx.append("</sitemapindex>")
     files["sitemap.xml"] = "\n".join(idx) + "\n"
+    # Same index under the address the old WordPress site gave to Google.
+    files["sitemap_index.xml"] = files["sitemap.xml"]
     return files
 
 
