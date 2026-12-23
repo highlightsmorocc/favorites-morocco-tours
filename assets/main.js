@@ -88,6 +88,147 @@ document.addEventListener("click", function (e) {
   more.parentNode.insertBefore(li, more);
 })();
 
+/* Favorites Morocco Tours - mega menu (fm-): photo panel, headings and extra links, in the page's language.
+   Builds on the plain menu that is in the HTML, so the menu still works without this block. Photos: assets/menu/ */
+(function () {
+  var nav = document.getElementById("fh-nav");
+  if (!nav) return;
+  var subs = nav.querySelectorAll(".fh-menu > .has-sub");
+  if (subs.length !== 4) return;
+  var src = document.currentScript && document.currentScript.src;
+  var pics = src ? src.replace(/main\.js.*$/, "menu/") : "/assets/menu/";
+  var CHEV = '<svg class="s fh-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+  /* heads: About, Tours, Day trips, Activities. tour: featured tour. all: prefix of the "all day trips" links.
+     guides and trips: [link, title, text] */
+  var T = {
+    en: {
+      heads: ["Get to know us and Morocco", "Choose your starting city", "Private day trips", "Things to do in Morocco"],
+      all: "All trips",
+      tour: ["/3-days-tour-from-marrakech-to-desert/", "3 days from Marrakech to Merzouga", "A night in the desert and a camel ride"],
+      guides: [["/private-tours-in-morocco/", "Private tours", "Your own driver, your route"], ["/best-time-to-visit-morocco/", "Best time to visit", "Morocco month by month"]],
+      trips: [["/essaouira-on-a-full-day-trip-from-marrakech/", "Essaouira", "Atlantic port and medina"], ["/ouzoud-waterfalls-day-trip-from-marrakech/", "Ouzoud waterfalls", "The falls and their wild monkeys"], ["/ourika-valley-day-trip-from-marrakech/", "Ourika Valley", "Berber villages in the Atlas"], ["/imlil-valley-day-trip-from-marrakech/", "Imlil Valley", "At the foot of Mount Toubkal"], ["/ait-ben-haddou-day-trip-from-marrakech/", "Ait Ben Haddou", "UNESCO World Heritage kasbah"], ["/volubilis-day-trip-from-fes/", "Volubilis and Meknes", "Roman ruins, from Fes"]]
+    },
+    es: {
+      heads: ["Conócenos y conoce Marruecos", "Elige tu ciudad de salida", "Excursiones privadas de un día", "Qué hacer en Marruecos"],
+      all: "Todas",
+      tour: ["/es/tour-de-3-dias-por-el-desierto-desde-marrakech/", "3 días de Marrakech a Merzouga", "Noche en el desierto y paseo en camello"],
+      guides: [["/es/tours-privados-por-marruecos/", "Tours privados", "Tu conductor, tu ruta"], ["/es/mejor-epoca-para-visitar-marruecos/", "Mejor época para viajar", "Marruecos mes a mes"]],
+      trips: [["/es/excursion-de-un-dia-a-essaouira-desde-marrakech/", "Essaouira", "Puerto atlántico y medina"], ["/es/excursion-a-las-cascadas-de-ouzoud-desde-marrakech/", "Cascadas de Ouzoud", "Saltos de agua y monos en libertad"], ["/es/excursion-al-valle-del-ourika-desde-marrakech/", "Valle del Ourika", "Pueblos bereberes del Atlas"], ["/es/excursion-al-valle-de-imlil-desde-marrakech/", "Valle de Imlil", "A los pies del monte Toubkal"], ["/es/excursion-de-un-dia-a-ait-ben-haddou-desde-marrakech/", "Ait Ben Haddou", "Kasbah Patrimonio de la Humanidad"], ["/es/excursion-a-volubilis-desde-fez/", "Volubilis y Meknes", "Ruinas romanas, desde Fez"]]
+    },
+    pt: {
+      heads: ["Conheça a gente e o Marrocos", "Escolha sua cidade de partida", "Passeios privados de um dia", "O que fazer no Marrocos"],
+      all: "Todos",
+      tour: ["/pt/tour-de-3-dias-de-marrakech-ao-deserto/", "3 dias de Marrakech a Merzouga", "Noite no deserto e passeio de camelo"],
+      guides: [["/pt/tours-privados-pelo-marrocos/", "Tours privados", "Seu motorista, seu roteiro"], ["/pt/melhor-epoca-para-visitar-o-marrocos/", "Melhor época para viajar", "Marrocos mês a mês"]],
+      trips: [["/pt/passeio-de-um-dia-a-essaouira-saindo-de-marrakech/", "Essaouira", "Porto atlântico e medina"], ["/pt/passeio-as-cachoeiras-de-ouzoud-saindo-de-marrakech/", "Cachoeiras de Ouzoud", "Quedas d’água e macacos em liberdade"], ["/pt/passeio-ao-vale-do-ourika-saindo-de-marrakech/", "Vale do Ourika", "Aldeias berberes do Atlas"], ["/pt/passeio-ao-vale-de-imlil-saindo-de-marrakech/", "Vale de Imlil", "Aos pés do monte Toubkal"], ["/pt/passeio-de-um-dia-a-ait-ben-haddou-saindo-de-marrakech/", "Ait Ben Haddou", "Kasbah Patrimônio da Humanidade"], ["/pt/passeio-a-volubilis-saindo-de-fez/", "Volubilis e Meknes", "Ruínas romanas, saindo de Fez"]]
+    },
+    it: {
+      heads: ["Scopri noi e il Marocco", "Scegli la città di partenza", "Escursioni private di un giorno", "Cosa fare in Marocco"],
+      all: "Tutte",
+      tour: ["/it/tour-di-3-giorni-da-marrakech-al-deserto/", "3 giorni da Marrakech a Merzouga", "Notte nel deserto e giro in cammello"],
+      guides: [["/it/tour-privati-in-marocco/", "Tour privati", "Il tuo autista, il tuo itinerario"], ["/it/periodo-migliore-per-visitare-il-marocco/", "Quando andare", "Il Marocco mese per mese"]],
+      trips: [["/it/escursione-a-essaouira-da-marrakech/", "Essaouira", "Porto atlantico e medina"], ["/it/escursione-alle-cascate-di-ouzoud-da-marrakech/", "Cascate di Ouzoud", "Salti d’acqua e scimmie in libertà"], ["/it/escursione-valle-ourika-da-marrakech/", "Valle dell’Ourika", "Villaggi berberi dell’Atlante"], ["/it/escursione-valle-di-imlil-da-marrakech/", "Valle di Imlil", "Ai piedi del monte Toubkal"], ["/it/escursione-ad-ait-ben-haddou-da-marrakech/", "Ait Ben Haddou", "Kasbah Patrimonio dell’Umanità"], ["/it/escursione-a-volubilis-da-fes/", "Volubilis e Meknes", "Rovine romane, da Fes"]]
+    }
+  };
+  var t = T[(document.documentElement.lang || "en").slice(0, 2)] || T.en;
+  /* Photo of each link, in the order shown. The city links change order between languages: matched by name. */
+  var PICS = [["caravan", "kasbah", "dunes", "ourika"], null, ["essaouira", "ouzoud", "ourika", "imlil", "kasbah", "volubilis", "marrakech", "fes"], ["imlil", "agafay", "marrakech", "marrakech", "merzouga", "camp", "dunes", "caravan"]];
+  var START = [0, -1, 4, 5]; /* photo shown first; -1 = the featured tour */
+  var CITY = [[/marrakech/, "marrakech"], [/fe[sz]/, "fes"], [/casablanca/, "casablanca"], [/tang/, "tangier"], [/errachidia/, "errachidia"], [/plan/, "planner"]];
+
+  function item(d) {
+    var li = document.createElement("li");
+    li.innerHTML = '<a href="' + d[0] + '"><span class="fh-ico"></span><span><strong>' + d[1] + "</strong><small>" + d[2] + "</small></span></a>";
+    return li;
+  }
+
+  subs.forEach(function (li, i) {
+    var ul = li.querySelector(".fh-sub"), link = li.querySelector(".fh-link");
+    if (!link.querySelector(".fh-chev")) link.insertAdjacentHTML("beforeend", CHEV);
+
+    if (i === 0) t.guides.forEach(function (d) { ul.appendChild(item(d)); });
+    if (i === 2) {
+      var first = ul.firstElementChild;
+      ul.querySelectorAll("li").forEach(function (x) {
+        var s = x.querySelector("strong"), n = s.textContent;
+        s.textContent = t.all + " " + n.charAt(0).toLowerCase() + n.slice(1);
+        x.classList.add("fm-foot");
+      });
+      t.trips.forEach(function (d) { ul.insertBefore(item(d), first); });
+    }
+    var more = ul.querySelector(".fh-more");
+    if (more) more.classList.add("fm-foot");
+
+    var head = document.createElement("li");
+    head.className = "fm-head";
+    head.textContent = t.heads[i];
+    ul.insertBefore(head, ul.firstChild);
+
+    /* Photo panel (computers): repeats the link being pointed at, so it is hidden from screen readers and the Tab key */
+    var box = document.createElement("li");
+    box.className = "fm-pic";
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = '<a tabindex="-1"><span class="fm-imgs"></span><span class="fm-cap"><strong></strong><small></small></span></a>';
+    ul.appendChild(box);
+    ul.classList.add("fm");
+    var imgs = box.querySelector(".fm-imgs"), now = "";
+
+    function show(d) {
+      box.firstChild.href = d.href;
+      box.querySelector("strong").textContent = d.title;
+      box.querySelector("small").textContent = d.text;
+      if (d.pic === now) return;
+      now = d.pic;
+      var im = new Image();
+      im.alt = "";
+      im.onload = function () {
+        if (now !== d.pic) return;
+        imgs.appendChild(im);
+        setTimeout(function () { while (im.parentNode && im.previousSibling) imgs.removeChild(im.previousSibling); }, 450);
+      };
+      im.src = pics + d.pic + ".webp";
+    }
+
+    var list = [];
+    ul.querySelectorAll("li:not(.fm-pic) > a:not(.fh-gl)").forEach(function (a, n) {
+      var href = a.getAttribute("href"), slug = href.replace(/\/+$/, "").split("/").pop(), pic = "all";
+      if (PICS[i]) pic = PICS[i][n] || "dunes";
+      else CITY.some(function (c) { if (c[0].test(slug)) { pic = c[1]; return true; } return false; });
+      var d = { href: href, title: a.querySelector("strong").textContent, text: a.querySelector("small").textContent, pic: pic };
+      list.push(d);
+      a.addEventListener("mouseenter", function () { show(d); });
+      a.addEventListener("focus", function () { show(d); });
+      /* small photo instead of the icon in the phone menu; lazy, so it loads only when the section is opened */
+      var ico = a.querySelector(".fh-ico");
+      if (ico && !a.parentNode.classList.contains("fm-foot") && pic !== "planner") {
+        ico.classList.add("fm-thumb");
+        ico.innerHTML = '<img src="' + pics + pic + '-s.webp" alt="" width="52" height="52" loading="lazy" decoding="async">';
+      }
+    });
+    var start = START[i] < 0 ? { href: t.tour[0], title: t.tour[1], text: t.tour[2], pic: "merzouga" } : list[START[i]];
+
+    var ready = false;
+    function open() {
+      if (window.innerWidth <= 1100) return;
+      if (!ready) {
+        ready = true;
+        show(start);
+        list.forEach(function (d) { new Image().src = pics + d.pic + ".webp"; });
+      }
+    }
+    li.addEventListener("mouseenter", open);
+    li.addEventListener("focusin", open);
+    li.addEventListener("mouseleave", function () { li.classList.remove("fm-off"); if (ready) show(start); });
+    li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) li.classList.remove("fm-off"); });
+  });
+
+  /* Escape closes the open panel */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    subs.forEach(function (li) { if (li.matches(":hover, :focus-within")) li.classList.add("fm-off"); });
+  });
+})();
+
 /* Favorites Morocco Tours — premium header (fh-) */
 (function () {
   var h = document.getElementById('fh');
