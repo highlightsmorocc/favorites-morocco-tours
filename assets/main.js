@@ -173,10 +173,14 @@ document.addEventListener("click", function (e) {
     ul.classList.add("fm");
     var imgs = box.querySelector(".fm-imgs"), now = "";
 
-    function show(d) {
+    function label(d) {
       box.firstChild.href = d.href;
       box.querySelector("strong").textContent = d.title;
       box.querySelector("small").textContent = d.text;
+    }
+
+    function show(d) {
+      label(d);
       if (d.pic === now) return;
       now = d.pic;
       var im = new Image();
@@ -206,6 +210,8 @@ document.addEventListener("click", function (e) {
       }
     });
     var start = START[i] < 0 ? { href: t.tour[0], title: t.tour[1], text: t.tour[2], pic: "merzouga" } : list[START[i]];
+    /* Link and text from the start (the photo waits for the first hover): Google counts a link without href as an error */
+    label(start);
 
     var ready = false;
     function open() {
