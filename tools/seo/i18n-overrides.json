@@ -60,6 +60,18 @@
       "es": "/es/viajar-sola-a-marruecos/",
       "pt": "/pt/viajar-sozinha-para-o-marrocos/",
       "it": "/it/viaggiare-da-sola-in-marocco/"
+    },
+    {
+      "en": "/renting-a-car-in-morocco/",
+      "es": "/es/alquilar-coche-en-marruecos/",
+      "pt": "/pt/alugar-carro-no-marrocos/",
+      "it": "/it/noleggiare-auto-in-marocco/"
+    },
+    {
+      "en": "/scams-in-morocco/",
+      "es": "/es/estafas-en-marruecos/",
+      "pt": "/pt/golpes-no-marrocos/",
+      "it": "/it/truffe-in-marocco/"
     }
   ],
   "standalone": [
