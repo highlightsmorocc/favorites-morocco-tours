@@ -457,6 +457,9 @@ document.addEventListener("click", function (e) {
     if (!file) file = IMG[slug] || BYCAT[(c.getAttribute("data-cat") || "") + "-" + n] || "";
     if (file && assets) {
       var im = document.createElement("img"); im.className = "fc-img"; im.loading = "lazy"; im.decoding = "async"; im.width = 900; im.height = 675;
+      /* Phone-sized copies made by tools/perf/optimize.py */
+      var opt = assets + "opt/" + file.replace(/\.\w+$/, "").replace(/[^A-Za-z0-9]+/g, "-").toLowerCase();
+      im.sizes = "(max-width:640px) 100vw, 400px"; im.srcset = opt + "-480.webp 480w, " + opt + "-800.webp 800w";
       im.src = assets + file; im.alt = ttl;
       thumb.insertBefore(im, thumb.firstChild.nextSibling); thumb.classList.add("fc-has-img");
     }
@@ -538,8 +541,8 @@ document.addEventListener("click", function (e) {
   var html =
     '<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bk-title" hidden><div class="bk-backdrop" data-close></div>' +
     '<div class="bk-box"><button class="bk-x" type="button" data-close aria-label="' + t.close + '">' + ico.close + '</button>' +
-    '<aside class="bk-side" style="background-image:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,.92)),url(' + root + 'assets/cards/merzouga-dunes.jpg)">' +
-    '<img class="bk-logo" src="' + root + 'assets/logo-favorites.png" alt="Favorites Morocco Tours" height="64">' +
+    '<aside class="bk-side" style="background-image:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,.92)),url(' + root + 'assets/opt/cards-merzouga-dunes-800.webp)">' +
+    '<img class="bk-logo" src="' + root + 'assets/logo-favorites.webp" alt="Favorites Morocco Tours" width="80" height="64" loading="lazy">' +
     '<div><span class="bk-kicker">' + t.kicker + '</span><ul class="bk-trust">' + t.trust.map(function (x) { return "<li><span>" + ico.check + "</span>" + x + "</li>"; }).join("") + '</ul>' +
     '<a class="bk-wa" href="https://wa.me/212786278943" target="_blank" rel="noopener">' + ico.wa + '<span><small>' + t.or + '</small>+212 786 278 943</span></a></div></aside>' +
     '<div class="bk-main"><div class="bk-form-wrap"><span class="bk-kicker bk-kicker--m">' + t.kicker + '</span><h2 id="bk-title">' + t.title + '</h2><p class="bk-sub">' + t.sub + '</p>' +
