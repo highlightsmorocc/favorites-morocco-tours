@@ -1681,3 +1681,7 @@ html header.fh .fh-drawer-foot .fh-wa{color:#fff}
   html header.fh .fh-nav{background:#0a0a0a!important}
   html header.fh .fh-sub,html header.fh .fh-sub.fm{background:transparent!important}
 }
+
+
+/* ===== White page background in light mode: no cream or grey section bands ===== */
+html:not([data-theme="dark"]) :is(.rv,.fw,.why,.faq,.dp-band,.contact,.ab-sec.alt){background:#fff}
