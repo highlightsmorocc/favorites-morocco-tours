@@ -1655,3 +1655,26 @@ html[data-theme="dark"] .ic-card:not(.ic-card--slim) .ic-p{color:#696969!importa
 .ar-body .fmt-tip a{color:var(--gold-2);font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:all .3s ease}
 .ar-body .fmt-tip a:hover{color:#fff}
 .fw-text .fw-def{font-weight:600}
+
+
+/* ===== Black header in light and dark mode (menu, dropdowns, mobile drawer) ===== */
+html header.fh{--fh-line:rgba(255,255,255,.14);--fh-ink:#ededed;--fh-muted:#b9b9b9;color:#fff}
+html header.fh::before,html header.fh.is-scrolled::before{background:linear-gradient(180deg,#161616,#000)!important;border-bottom:1px solid rgba(255,215,106,.32)!important;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+html header.fh .fh-brand img,html header.fh.is-scrolled .fh-brand img{filter:drop-shadow(0 6px 18px rgba(0,0,0,.45)) brightness(1.12) saturate(1.1)}
+html header.fh .fh-link,html header.fh.is-scrolled .fh-link{color:#fff}
+html header.fh .fh-link:hover,html header.fh.is-scrolled .fh-link:hover,html header.fh .fh-link:active{color:#FFD76A}
+html header.fh .fh-sub,html header.fh .fh-sub.fm,html header.fh .fh-langmenu{background:#141414!important;border-color:var(--fh-line)!important}
+html header.fh .fh-sub a:not(.fh-gl),html header.fh .fh-sub strong,html header.fh .fh-langmenu a,html header.fh .fh-langmenu a strong,html header.fh .fm-head{color:#fff}
+html header.fh .fh-sub .fh-gl{color:#FFB703}
+html header.fh .fh-sub .fh-gl:hover,html header.fh .fm .fm-foot strong{color:#FFD76A!important}
+html header.fh .fh-ico,html header.fh .fh-langmenu .fh-flag{background:rgba(255,255,255,.08);color:#ededed}
+html header.fh .fh-sub a:hover .fh-ico{color:#0a0a0a}
+html header.fh .fh-burger,html header.fh.is-scrolled .fh-burger,html header.fh .fh-toggle{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.3)!important;color:#fff}
+html header.fh .fh-burger span,html header.fh.is-scrolled .fh-burger span{background:#fff!important}
+html header.fh .fh-toggle[aria-expanded="true"]{background:var(--fh-amber)!important;color:#0a0a0a}
+html header.fh .fh-drawer-foot .fh-wa{color:#fff}
+@media (min-width:1101px){html header.fh .fh-nav{--fh-lc:rgba(255,215,106,.55)}}
+@media (max-width:1100px){
+  html header.fh .fh-nav{background:#0a0a0a!important}
+  html header.fh .fh-sub,html header.fh .fh-sub.fm{background:transparent!important}
+}
