@@ -538,7 +538,7 @@ document.addEventListener("click", function (e) {
   var html =
     '<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bk-title" hidden><div class="bk-backdrop" data-close></div>' +
     '<div class="bk-box"><button class="bk-x" type="button" data-close aria-label="' + t.close + '">' + ico.close + '</button>' +
-    '<aside class="bk-side" style="background-image:linear-gradient(180deg,rgba(2,48,71,.35),rgba(2,48,71,.92)),url(' + root + 'assets/cards/merzouga-dunes.jpg)">' +
+    '<aside class="bk-side" style="background-image:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,.92)),url(' + root + 'assets/cards/merzouga-dunes.jpg)">' +
     '<img class="bk-logo" src="' + root + 'assets/logo-favorites.png" alt="Favorites Morocco Tours" height="64">' +
     '<div><span class="bk-kicker">' + t.kicker + '</span><ul class="bk-trust">' + t.trust.map(function (x) { return "<li><span>" + ico.check + "</span>" + x + "</li>"; }).join("") + '</ul>' +
     '<a class="bk-wa" href="https://wa.me/212786278943" target="_blank" rel="noopener">' + ico.wa + '<span><small>' + t.or + '</small>+212 786 278 943</span></a></div></aside>' +
