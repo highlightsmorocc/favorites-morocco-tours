@@ -60,6 +60,18 @@
       "es": "/es/viajar-sola-a-marruecos/",
       "pt": "/pt/viajar-sozinha-para-o-marrocos/",
       "it": "/it/viaggiare-da-sola-in-marocco/"
+    },
+    {
+      "en": "/what-to-buy-in-morocco/",
+      "es": "/es/que-comprar-en-marruecos/",
+      "pt": "/pt/o-que-comprar-no-marrocos/",
+      "it": "/it/cosa-comprare-in-marocco/"
+    },
+    {
+      "en": "/things-to-do-in-merzouga/",
+      "es": "/es/que-hacer-en-merzouga/",
+      "pt": "/pt/o-que-fazer-em-merzouga/",
+      "it": "/it/cosa-fare-a-merzouga/"
     }
   ],
   "standalone": [
