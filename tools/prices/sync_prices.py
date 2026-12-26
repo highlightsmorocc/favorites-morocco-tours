@@ -11,7 +11,7 @@ A tour without a price keeps "Price on request", and removing a price restores t
     python3 tools/prices/sync_prices.py
     python3 tools/prices/sync_prices.py --check   # report only, exit 1 if out of date
 
-When the prices are first published, bump ?v= of style.css on all pages (.tp-from, .card .from).
+The styles are .tp-from, .tp-price[data-from] and .card .from in assets/style.css.
 """
 import json, os, re, sys
 
@@ -20,23 +20,23 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 SITE = "https://favoritesmoroccotours.com"
 TEXT = {
     "en": {"from": "From", "pp": "per person", "ask": "Price on request",
-           "note": "For a group of {n}. Final quote for your dates, group size and hotel category.",
-           "note_day": "For a group of {n}. Final quote for your dates, group size and pick-up point.",
+           "note": "For {n} people sharing, standard category. Final quote for your dates, group size and hotel category.",
+           "note_day": "For {n} people sharing, standard category. Final quote for your dates, group size and pick-up point.",
            "ask_note": "Tailored to your dates, group size and hotel category.",
            "ask_day": "Tailored to your dates, group size and pick-up point."},
     "es": {"from": "Desde", "pp": "por persona", "ask": "Precio a consultar",
-           "note": "Para un grupo de {n}. Presupuesto final según fechas, tamaño del grupo y hotel.",
-           "note_day": "Para un grupo de {n}. Presupuesto final según fechas, tamaño del grupo y punto de recogida.",
+           "note": "Para {n} personas compartiendo, categoría estándar. Presupuesto final según fechas, tamaño del grupo y hotel.",
+           "note_day": "Para {n} personas compartiendo, categoría estándar. Presupuesto final según fechas, tamaño del grupo y punto de recogida.",
            "ask_note": "Adaptado a tus fechas, al tamaño del grupo y a la categoría de hotel.",
            "ask_day": "Adaptado a tus fechas, tamaño del grupo y punto de recogida."},
     "pt": {"from": "A partir de", "pp": "por pessoa", "ask": "Preço sob consulta",
-           "note": "Para um grupo de {n}. Orçamento final conforme datas, tamanho do grupo e hotel.",
-           "note_day": "Para um grupo de {n}. Orçamento final conforme datas, tamanho do grupo e local de busca.",
+           "note": "Para {n} pessoas compartilhando, categoria padrão. Orçamento final conforme datas, tamanho do grupo e hotel.",
+           "note_day": "Para {n} pessoas compartilhando, categoria padrão. Orçamento final conforme datas, tamanho do grupo e local de busca.",
            "ask_note": "Sob medida para suas datas, tamanho do grupo e categoria de hotel.",
            "ask_day": "Sob medida para suas datas, tamanho do grupo e local de busca."},
     "it": {"from": "Da", "pp": "a persona", "ask": "Prezzo su richiesta",
-           "note": "Per un gruppo di {n}. Preventivo finale in base a date, dimensione del gruppo e hotel.",
-           "note_day": "Per un gruppo di {n}. Preventivo finale in base a date, dimensione del gruppo e punto di ritiro.",
+           "note": "Per {n} persone in condivisione, categoria standard. Preventivo finale in base a date, dimensione del gruppo e hotel.",
+           "note_day": "Per {n} persone in condivisione, categoria standard. Preventivo finale in base a date, dimensione del gruppo e punto di ritiro.",
            "ask_note": "Su misura per le tue date, la dimensione del gruppo e la categoria di hotel.",
            "ask_day": "Su misura per le tue date, la dimensione del gruppo e il punto di ritiro."},
 }
@@ -67,7 +67,7 @@ def load():
     if any(type(v) is not int or v <= 0 for v in values):
         sys.exit("prices.json: prices must be whole euros above 0")
     if values and (type(data["group_size"]) is not int or data["group_size"] < 1):
-        sys.exit("prices.json: set group_size, the price is only true for that number of travellers")
+        sys.exit("prices.json: set group_size, the price is only true for that number of people")
     return data
 
 
