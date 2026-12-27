@@ -19,22 +19,26 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SITE = "https://favoritesmoroccotours.com"
 TEXT = {
-    "en": {"from": "From", "pp": "per person", "ask": "Price on request",
+    "en": {"camp": "Luxury desert camp at extra cost.",
+           "from": "From", "pp": "per person", "ask": "Price on request",
            "note": "For {n} people sharing, standard category. Final quote for your dates, group size and hotel category.",
            "note_day": "For {n} people sharing, standard category. Final quote for your dates, group size and pick-up point.",
            "ask_note": "Tailored to your dates, group size and hotel category.",
            "ask_day": "Tailored to your dates, group size and pick-up point."},
-    "es": {"from": "Desde", "pp": "por persona", "ask": "Precio a consultar",
+    "es": {"camp": "El campamento de lujo cuesta más.",
+           "from": "Desde", "pp": "por persona", "ask": "Precio a consultar",
            "note": "Para {n} personas compartiendo, categoría estándar. Presupuesto final según fechas, tamaño del grupo y hotel.",
            "note_day": "Para {n} personas compartiendo, categoría estándar. Presupuesto final según fechas, tamaño del grupo y punto de recogida.",
            "ask_note": "Adaptado a tus fechas, al tamaño del grupo y a la categoría de hotel.",
            "ask_day": "Adaptado a tus fechas, tamaño del grupo y punto de recogida."},
-    "pt": {"from": "A partir de", "pp": "por pessoa", "ask": "Preço sob consulta",
+    "pt": {"camp": "O acampamento de luxo custa mais.",
+           "from": "A partir de", "pp": "por pessoa", "ask": "Preço sob consulta",
            "note": "Para {n} pessoas compartilhando, categoria padrão. Orçamento final conforme datas, tamanho do grupo e hotel.",
            "note_day": "Para {n} pessoas compartilhando, categoria padrão. Orçamento final conforme datas, tamanho do grupo e local de busca.",
            "ask_note": "Sob medida para suas datas, tamanho do grupo e categoria de hotel.",
            "ask_day": "Sob medida para suas datas, tamanho do grupo e local de busca."},
-    "it": {"from": "Da", "pp": "a persona", "ask": "Prezzo su richiesta",
+    "it": {"camp": "Il campo di lusso costa di più.",
+           "from": "Da", "pp": "a persona", "ask": "Prezzo su richiesta",
            "note": "Per {n} persone in condivisione, categoria standard. Preventivo finale in base a date, dimensione del gruppo e hotel.",
            "note_day": "Per {n} persone in condivisione, categoria standard. Preventivo finale in base a date, dimensione del gruppo e punto di ritiro.",
            "ask_note": "Su misura per le tue date, la dimensione del gruppo e la categoria di hotel.",
@@ -42,6 +46,7 @@ TEXT = {
 }
 BOX = re.compile(r'<p class="tp-price"([^>]*)>.*?</p><p class="tp-note">.*?</p>', re.S)
 CARD = re.compile(r'<a class="card.*?</a>', re.S)
+DESERT = re.compile("Merzouga|Erg Chebbi|Erg Chigaga|Zagora")
 SPEC = re.compile(r'"priceSpecification": \{[^{}]*\}, (?="availability")')
 
 
@@ -81,7 +86,7 @@ def pages():
 
 
 def tour_prices(docs, data):
-    """{address of a tour page in any language: (price or None, is it a day trip)}"""
+    """{address of a tour page in any language: (price or None, is it a day trip, does it sleep in the desert)}"""
     out, english = {}, set()
     for url, page in docs.items():
         if 'class="tp-price"' not in page:
@@ -90,14 +95,15 @@ def tour_prices(docs, data):
         english.add(en)
         days = re.match(r"/(\d+)-days?-", en)
         price = data["by_days"].get(days.group(1)) if days else None
-        out[url] = (data["by_tour"].get(en, price), not days)
+        route = re.search(r'class="tp-route.*?</[ou]l>', docs[en], re.S).group(0) if days else ""
+        out[url] = (data["by_tour"].get(en, price), not days, bool(DESERT.search(route)))
     unknown = set(data["by_tour"]) - english
     if unknown:
         sys.exit("prices.json: not a tour page: %s" % ", ".join(sorted(unknown)))
     return out
 
 
-def update_tour(page, url, price, day, group):
+def update_tour(page, url, price, day, desert, group):
     lang = lang_of(url)
     t = TEXT[lang]
     if price is None:
@@ -105,7 +111,7 @@ def update_tour(page, url, price, day, group):
             page = BOX.sub('<p class="tp-price">%s</p><p class="tp-note">%s</p>'
                            % (t["ask"], t["ask_day" if day else "ask_note"]), page)
     else:
-        note = t["note_day" if day else "note"].format(n=group)
+        note = t["note_day" if day else "note"].format(n=group) + (" " + t["camp"] if desert else "")
         page = BOX.sub(lambda m: '<p class="tp-price" data-from="%d">%s</p><p class="tp-note">%s</p>'
                        % (price, label(price, lang), note), page)
     page = re.sub(r'<li class="tp-from">.*?</li>', "", page)
@@ -149,7 +155,7 @@ def main():
             if not check:
                 with open(os.path.join(ROOT, url.strip("/"), "index.html"), "w", encoding="utf-8", newline="") as f:
                     f.write(new)
-    priced = sum(p is not None for p, _ in prices.values())
+    priced = sum(p[0] is not None for p in prices.values())
     print("%d of %d tour pages have a price; %d pages %s"
           % (priced, len(prices), len(changed), "out of date" if check else "updated"))
     if check and changed:
