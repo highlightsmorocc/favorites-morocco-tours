@@ -1685,3 +1685,12 @@ html header.fh .fh-drawer-foot .fh-wa{color:#fff}
 
 /* ===== White page background in light mode: no cream or grey section bands ===== */
 html:not([data-theme="dark"]) :is(.rv,.fw,.why,.faq,.dp-band,.contact,.ab-sec.alt){background:#fff}
+
+/* ===== "From" prices, written by tools/prices/sync_prices.py ===== */
+.tp-card .tp-price[data-from]{font-weight:600;font-size:.95rem;margin:4px 0 6px}
+.tp-card .tp-price[data-from] b{font-size:1.85rem;line-height:1.1;font-weight:800;color:var(--gold);margin:0 .15em}
+.dp-chips li.tp-from{background:#FFB703;border-color:#FFB703;color:#0a0a0a}
+.dp-chips li.tp-from b{font-weight:800}
+.card .from,.card.fc .from{margin:auto 0 0;font-size:.92rem;color:rgba(255,255,255,.78)}
+.card .from b,.card.fc .from b{font-size:1.3rem;font-weight:800;color:#FFB703}
+.card .from + .more,.card.fc .from + .more{margin-top:0}

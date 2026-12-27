@@ -1,0 +1,16 @@
+{
+  "group_size": 2,
+  "by_days": {
+    "2": null, "3": 250, "4": null, "5": null, "6": null, "7": null,
+    "8": 750, "9": null, "10": null, "12": 1200, "15": null
+  },
+  "by_tour": {
+    "/agafay-desert-quad-bike-and-camel-ride/": null,
+    "/ait-ben-haddou-day-trip-from-marrakech/": null,
+    "/essaouira-on-a-full-day-trip-from-marrakech/": null,
+    "/imlil-valley-day-trip-from-marrakech/": null,
+    "/ourika-valley-day-trip-from-marrakech/": null,
+    "/ouzoud-waterfalls-day-trip-from-marrakech/": null,
+    "/volubilis-day-trip-from-fes/": null
+  }
+}
