@@ -70,7 +70,10 @@ document.addEventListener("click", function (e) {
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
 
-  var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+  /* Footer copyright: always the current year */
+  document.querySelectorAll(".ff-bottom p").forEach(function (p) {
+    if (/^© \d{4} /.test(p.textContent)) p.textContent = p.textContent.replace(/\d{4}/, new Date().getFullYear());
+  });
 })();
 
 /* Favorites Morocco Tours - trip planner link in the Tours menu, in the page's language */
@@ -476,6 +479,7 @@ document.addEventListener("click", function (e) {
 
 /* Favorites Morocco Tours - "Book your tour" email form (bk-) */
 (function () {
+  var WA = "212786278943";
   function fmtWaBtn(box, text) {
     var a = document.createElement("a");
     a.className = "fmt-wa-fallback"; a.target = "_blank"; a.rel = "noopener";
@@ -537,7 +541,10 @@ document.addEventListener("click", function (e) {
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>',
     wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'
   };
-  var opts = t.tours.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+  /* On a tour page the form starts with that tour already chosen, so the request says which one it is */
+  var pageTour = document.querySelector(".tp-card .tp-price") && document.querySelector(".tp-card h2");
+  var opts = (pageTour ? "<option selected>" + esc(pageTour.textContent.trim()).replace(/&/g, "&amp;") + "</option>" : "") +
+    t.tours.map(function (o) { return "<option>" + o + "</option>"; }).join("");
   var counter = function (n, label, v, min) {
     return '<div class="bk-field"><label>' + label + '</label><div class="bk-step"><button type="button" data-step="-1" aria-label="-">−</button><input name="' + n + '" type="number" min="' + min + '" max="40" value="' + v + '" inputmode="numeric"><button type="button" data-step="1" aria-label="+">+</button></div></div>';
   };
@@ -758,4 +765,49 @@ document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest(".ic-card a") : null;
     if (b) fmtTrack("inline_cta_click", { cta: b.closest(".pt-days") ? "planner" : b.classList.contains("ic-btn--wa") ? "whatsapp" : "quote", page_path: location.pathname });
   }, true);
+})();
+
+/* Favorites Morocco Tours - booking bar on phones and tablets (tb-)
+   On small screens the booking card of a tour sits at the end of a very long page. This bar keeps the price,
+   WhatsApp and the booking form at hand, and steps aside when a booking card or the footer is on screen. */
+(function () {
+  var card = document.querySelector(".tp-card"), hero = document.querySelector(".dp-hero");
+  var price = card && card.querySelector(".tp-price"), wa = card && card.querySelector('a[href^="https://wa.me/"]');
+  if (!hero || !price || !wa || !("IntersectionObserver" in window)) return;
+  var T = {
+    en: ["Book", "Ask on WhatsApp", "Reply within 24 h", "Book this tour"],
+    es: ["Reservar", "Preguntar por WhatsApp", "Respuesta en 24 h", "Reserva este tour"],
+    pt: ["Reservar", "Perguntar no WhatsApp", "Resposta em 24 h", "Reserve este tour"],
+    it: ["Prenota", "Chiedi su WhatsApp", "Risposta entro 24 h", "Prenota questo tour"]
+  };
+  var t = T[(document.documentElement.lang || "en").slice(0, 2)] || T.en;
+  if (!card.id) card.id = "tp-book";
+
+  var bar = document.createElement("aside");
+  bar.className = "tb";
+  bar.setAttribute("aria-label", t[3]);
+  bar.innerHTML = '<a class="tb-price" href="#' + card.id + '"><span>' + price.innerHTML + "</span><small>" + t[2] + "</small></a>" +
+    '<a class="tb-wa" target="_blank" rel="noopener" aria-label="' + t[1] + '"></a>' +
+    '<a class="tb-book" href="#' + card.id + '" data-book="">' + t[0] + "</a>";
+  var waBtn = bar.querySelector(".tb-wa");
+  waBtn.href = wa.href;
+  waBtn.innerHTML = wa.querySelector("svg") ? wa.querySelector("svg").outerHTML : "WhatsApp";
+  document.body.appendChild(bar);
+
+  /* Shown only when none of these is on screen */
+  var seen = [];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var i = seen.indexOf(en.target);
+      if (en.isIntersecting && i < 0) seen.push(en.target);
+      if (!en.isIntersecting && i > -1) seen.splice(i, 1);
+    });
+    document.body.classList.toggle("tb-on", !seen.length);
+  });
+  [hero, card, document.querySelector(".tp-cta"), document.querySelector("footer.ff")].forEach(function (el) { if (el) io.observe(el); });
+
+  bar.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (a) fmtTrack("booking_bar_click", { action: a === waBtn ? "whatsapp" : a.classList.contains("tb-book") ? "book" : "price", page_path: location.pathname });
+  });
 })();
