@@ -84,6 +84,24 @@
       "es": "/es/que-hacer-en-merzouga/",
       "pt": "/pt/o-que-fazer-em-merzouga/",
       "it": "/it/cosa-fare-a-merzouga/"
+    },
+    {
+      "en": "/morocco-holidays/",
+      "es": "/es/vacaciones-en-marruecos/",
+      "pt": "/pt/ferias-no-marrocos/",
+      "it": "/it/vacanze-in-marocco/"
+    },
+    {
+      "en": "/agafay-vs-merzouga/",
+      "es": "/es/agafay-o-merzouga/",
+      "pt": "/pt/agafay-ou-merzouga/",
+      "it": "/it/agafay-o-merzouga/"
+    },
+    {
+      "en": "/morocco-desert-tour-cost/",
+      "es": "/es/precio-tour-desierto-marruecos/",
+      "pt": "/pt/preco-tour-deserto-marrocos/",
+      "it": "/it/prezzo-tour-deserto-marocco/"
     }
   ],
   "standalone": [
