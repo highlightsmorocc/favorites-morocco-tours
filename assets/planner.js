@@ -120,6 +120,8 @@
   function card(tour, a, first) {
     var n = el("article", "pl-card" + (first ? " pl-card--best" : ""));
     var pic = el("div", "pl-pic"), im = el("img");
+    var opt = assets + "opt/" + tour.p.replace(/\.\w+$/, "").replace(/[^A-Za-z0-9]+/g, "-").toLowerCase();
+    im.sizes = "(max-width:640px) 100vw, 400px"; im.srcset = opt + "-480.webp 480w, " + opt + "-800.webp 800w";
     im.src = assets + tour.p; im.alt = ""; im.width = 900; im.height = 675; im.decoding = "async";
     pic.appendChild(im);
     if (first) pic.appendChild(el("span", "pl-best", t.best));
