@@ -1741,3 +1741,13 @@ html[data-theme="dark"] .ab-sec.alt{background:#181818}
 html[data-theme="dark"] .ab-card{background:#1e1e1e;border-color:rgba(255,255,255,.12)}
 html[data-theme="dark"] .ab-card h3{color:#fff}
 html[data-theme="dark"] .ab-card p{color:#c6c6c6}
+
+/* ===== Home: draw the long tour lists only when the visitor gets near them =====
+   --h is the usual height of the list without its padding, by screen width, so the scroll
+   bar and the links to #tours, #faq, #contact... stay right before the list is drawn. */
+.fhh~#tours,.fhh~#day-trips,.fhh~.mz{content-visibility:auto;contain-intrinsic-size:auto none auto var(--h)}
+.fhh~#tours{--h:11400px}.fhh~#day-trips{--h:4180px}.fhh~.mz{--h:2350px}
+@media (min-width:641px){.fhh~#tours{--h:6100px}.fhh~#day-trips{--h:2190px}.fhh~.mz{--h:2030px}}
+@media (min-width:1000px){.fhh~#tours{--h:4640px}.fhh~#day-trips{--h:1490px}.fhh~.mz{--h:1200px}}
+@media (min-width:1200px){.fhh~#tours{--h:3270px}.fhh~#day-trips{--h:1470px}.fhh~.mz{--h:1230px}}
+.draw-all .fhh~section{content-visibility:visible!important}

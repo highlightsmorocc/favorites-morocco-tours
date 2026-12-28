@@ -814,3 +814,18 @@ document.addEventListener("click", function (e) {
     if (a) fmtTrack("booking_bar_click", { action: a === waBtn ? "whatsapp" : a.classList.contains("tb-book") ? "book" : "price", page_path: location.pathname });
   });
 })();
+
+/* Home: the long tour lists are drawn only when the visitor gets near them (see the end
+   of style.css). A jump to #contact, #tours... needs their real height, so draw them first. */
+(function () {
+  "use strict";
+  if (!document.querySelector(".fhh")) return;
+  function drawAll() { document.documentElement.classList.add("draw-all"); }
+  if (location.hash.length > 1) drawAll();
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.hash.length > 1 && a.pathname === location.pathname) drawAll();
+  }, true);
+  document.addEventListener("submit", drawAll, true); /* the search box at the top scrolls down too */
+  window.addEventListener("beforeprint", drawAll);
+})();
