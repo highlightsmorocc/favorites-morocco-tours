@@ -1440,6 +1440,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/morocco-highlights-tour/"/>
   </url>
   <url>
+    <loc>https://favoritesmoroccotours.com/es/tour-por-marruecos-con-cancelacion-gratuita/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/morocco-tours-free-cancellation/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/tour-por-marruecos-con-cancelacion-gratuita/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/tour-pelo-marrocos-com-cancelamento-gratis/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/tour-in-marocco-con-cancellazione-gratuita/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/morocco-tours-free-cancellation/"/>
+  </url>
+  <url>
     <loc>https://favoritesmoroccotours.com/es/tour-privado-7-dias-desde-marrakech-al-desierto/</loc>
     <lastmod>2026-11-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/7-days-private-tour-from-marrakech-to-the-sahara-desert/"/>
@@ -1735,14 +1744,5 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/voos-para-o-marrocos/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/voli-per-il-marocco/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/flights-to-morocco/"/>
-  </url>
-  <url>
-    <loc>https://favoritesmoroccotours.com/es/tour-por-marruecos-con-cancelacion-gratuita/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/morocco-tours-free-cancellation/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/tour-por-marruecos-con-cancelacion-gratuita/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/tour-pelo-marrocos-com-cancelamento-gratis/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/tour-in-marocco-con-cancellazione-gratuita/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/morocco-tours-free-cancellation/"/>
   </url>
 </urlset>
