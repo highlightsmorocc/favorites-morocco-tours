@@ -102,6 +102,18 @@
       "es": "/es/precio-tour-desierto-marruecos/",
       "pt": "/pt/preco-tour-deserto-marrocos/",
       "it": "/it/prezzo-tour-deserto-marocco/"
+    },
+    {
+      "en": "/how-many-days-in-morocco/",
+      "es": "/es/cuantos-dias-para-visitar-marruecos/",
+      "pt": "/pt/quantos-dias-ficar-no-marrocos/",
+      "it": "/it/quanti-giorni-per-visitare-il-marocco/"
+    },
+    {
+      "en": "/marrakech-or-fes/",
+      "es": "/es/marrakech-o-fez/",
+      "pt": "/pt/marrakech-ou-fez/",
+      "it": "/it/marrakech-o-fes/"
     }
   ],
   "standalone": [
