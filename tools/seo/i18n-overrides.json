@@ -117,11 +117,15 @@
     },
     {
       "en": "/where-does-it-snow-in-morocco/",
-      "es": "/es/donde-nieva-en-marruecos/"
+      "es": "/es/donde-nieva-en-marruecos/",
+      "pt": "/pt/onde-neva-no-marrocos/",
+      "it": "/it/dove-nevica-in-marocco/"
     },
     {
       "en": "/best-hotels-in-morocco/",
-      "es": "/es/mejores-hoteles-de-marruecos/"
+      "es": "/es/mejores-hoteles-de-marruecos/",
+      "pt": "/pt/melhores-hoteis-do-marrocos/",
+      "it": "/it/migliori-hotel-in-marocco/"
     }
   ],
   "standalone": [
@@ -155,22 +159,6 @@
     },
     "/it/guida-di-viaggio-di-marrakech/": {
       "es": "/es/vacaciones-en-marrakech/"
-    },
-    "/where-does-it-snow-in-morocco/": {
-      "pt": "/pt/clima-no-marrocos/",
-      "it": "/it/meteo-in-marocco/"
-    },
-    "/es/donde-nieva-en-marruecos/": {
-      "pt": "/pt/clima-no-marrocos/",
-      "it": "/it/meteo-in-marocco/"
-    },
-    "/best-hotels-in-morocco/": {
-      "pt": "/pt/tours-de-luxo-no-marrocos/",
-      "it": "/it/tour-di-lusso-in-marocco/"
-    },
-    "/es/mejores-hoteles-de-marruecos/": {
-      "pt": "/pt/tours-de-luxo-no-marrocos/",
-      "it": "/it/tour-di-lusso-in-marocco/"
     }
   }
 }
