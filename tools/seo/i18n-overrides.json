@@ -114,6 +114,14 @@
       "es": "/es/marrakech-o-fez/",
       "pt": "/pt/marrakech-ou-fez/",
       "it": "/it/marrakech-o-fes/"
+    },
+    {
+      "en": "/where-does-it-snow-in-morocco/",
+      "es": "/es/donde-nieva-en-marruecos/"
+    },
+    {
+      "en": "/best-hotels-in-morocco/",
+      "es": "/es/mejores-hoteles-de-marruecos/"
     }
   ],
   "standalone": [
@@ -147,6 +155,22 @@
     },
     "/it/guida-di-viaggio-di-marrakech/": {
       "es": "/es/vacaciones-en-marrakech/"
+    },
+    "/where-does-it-snow-in-morocco/": {
+      "pt": "/pt/clima-no-marrocos/",
+      "it": "/it/meteo-in-marocco/"
+    },
+    "/es/donde-nieva-en-marruecos/": {
+      "pt": "/pt/clima-no-marrocos/",
+      "it": "/it/meteo-in-marocco/"
+    },
+    "/best-hotels-in-morocco/": {
+      "pt": "/pt/tours-de-luxo-no-marrocos/",
+      "it": "/it/tour-di-lusso-in-marocco/"
+    },
+    "/es/mejores-hoteles-de-marruecos/": {
+      "pt": "/pt/tours-de-luxo-no-marrocos/",
+      "it": "/it/tour-di-lusso-in-marocco/"
     }
   }
 }

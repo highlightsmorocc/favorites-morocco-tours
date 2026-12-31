@@ -284,6 +284,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/where-is-morocco/"/>
   </url>
   <url>
+    <loc>https://favoritesmoroccotours.com/es/donde-nieva-en-marruecos/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/where-does-it-snow-in-morocco/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/donde-nieva-en-marruecos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/where-does-it-snow-in-morocco/"/>
+  </url>
+  <url>
     <loc>https://favoritesmoroccotours.com/es/eclipse-solar-2026-2027-marruecos/</loc>
     <lastmod>2026-09-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/solar-eclipse-2026-2027-morocco-guide/"/>
@@ -750,6 +757,13 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/melhores-passeios-saindo-de-marrakech/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/migliori-escursioni-da-marrakech/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/best-day-trips-from-marrakech/"/>
+  </url>
+  <url>
+    <loc>https://favoritesmoroccotours.com/es/mejores-hoteles-de-marruecos/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/best-hotels-in-morocco/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/mejores-hoteles-de-marruecos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/best-hotels-in-morocco/"/>
   </url>
   <url>
     <loc>https://favoritesmoroccotours.com/es/mejores-tours-en-marruecos/</loc>
