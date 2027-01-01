@@ -671,6 +671,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/morocco-in-march/"/>
   </url>
   <url>
+    <loc>https://favoritesmoroccotours.com/es/marruecos-en-mayo/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/morocco-in-may/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/marruecos-en-mayo/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/marrocos-em-maio/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/marocco-a-maggio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/morocco-in-may/"/>
+  </url>
+  <url>
     <loc>https://favoritesmoroccotours.com/es/marruecos-en-octubre/</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/morocco-in-october/"/>
@@ -1726,6 +1735,13 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://favoritesmoroccotours.com/pt/viajar-sozinha-para-o-marrocos/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://favoritesmoroccotours.com/it/viaggiare-da-sola-in-marocco/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/solo-female-travel-in-morocco/"/>
+  </url>
+  <url>
+    <loc>https://favoritesmoroccotours.com/es/viaje-a-marruecos-desde-estados-unidos/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://favoritesmoroccotours.com/trip-to-morocco-from-usa/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://favoritesmoroccotours.com/es/viaje-a-marruecos-desde-estados-unidos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://favoritesmoroccotours.com/trip-to-morocco-from-usa/"/>
   </url>
   <url>
     <loc>https://favoritesmoroccotours.com/es/viaje-a-marruecos-desde-mexico/</loc>

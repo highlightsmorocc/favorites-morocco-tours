@@ -126,6 +126,16 @@
       "es": "/es/mejores-hoteles-de-marruecos/",
       "pt": "/pt/melhores-hoteis-do-marrocos/",
       "it": "/it/migliori-hotel-in-marocco/"
+    },
+    {
+      "en": "/trip-to-morocco-from-usa/",
+      "es": "/es/viaje-a-marruecos-desde-estados-unidos/"
+    },
+    {
+      "en": "/morocco-in-may/",
+      "es": "/es/marruecos-en-mayo/",
+      "pt": "/pt/marrocos-em-maio/",
+      "it": "/it/marocco-a-maggio/"
     }
   ],
   "standalone": [
@@ -159,6 +169,14 @@
     },
     "/it/guida-di-viaggio-di-marrakech/": {
       "es": "/es/vacaciones-en-marrakech/"
+    },
+    "/trip-to-morocco-from-usa/": {
+      "pt": "/pt/voos-para-o-marrocos/",
+      "it": "/it/voli-per-il-marocco/"
+    },
+    "/es/viaje-a-marruecos-desde-estados-unidos/": {
+      "pt": "/pt/voos-para-o-marrocos/",
+      "it": "/it/voli-per-il-marocco/"
     }
   }
 }
