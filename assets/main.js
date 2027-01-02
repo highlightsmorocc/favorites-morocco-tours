@@ -9,6 +9,18 @@ document.addEventListener("click", function (e) {
   else if (h.indexOf("tel:") === 0) fmtTrack("phone_click", { page_path: location.pathname });
   else if (h.indexOf("mailto:") === 0) fmtTrack("email_click", { page_path: location.pathname });
 }, true);
+/* Every form of the site is sent by email with this function (service: Web3Forms).
+   The key is public by design: it can only send to the owner's inbox. To change service, change it here only.
+   Before, FormSubmit sent the emails; its domain went offline on 30 Dec 2026. */
+var FMT_FORM_KEY = "WEB3FORMS_ACCESS_KEY";
+function fmtSend(subject, replyTo, fields) {
+  var d = { access_key: FMT_FORM_KEY, subject: subject, replyto: replyTo, from_name: "Favorites Morocco Tours web" };
+  for (var k in fields) d[k] = fields[k];
+  var late = new Promise(function (_, no) { setTimeout(function () { no(new Error("timeout")); }, 15000); });
+  return Promise.race([late, fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) })
+    .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success !== true) throw new Error("fail"); }); })])
+    .catch(function (e) { fmtTrack("form_error", { reason: e.message, page_path: location.pathname }); throw e; });
+}
 (function () {
   var WA = "212786278943";
   var header = document.querySelector("header.site");
@@ -483,14 +495,19 @@ document.addEventListener("click", function (e) {
 /* Favorites Morocco Tours - "Book your tour" email form (bk-) */
 (function () {
   var WA = "212786278943";
-  function fmtWaBtn(box, text) {
+  /* If a form fails: two buttons that keep what the visitor wrote, WhatsApp and their own email app */
+  function fmtWaBtn(box, text, subject) {
     var a = document.createElement("a");
     a.className = "fmt-wa-fallback"; a.target = "_blank"; a.rel = "noopener";
     a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
     a.textContent = "WhatsApp \u2192";
-    box.appendChild(document.createElement("br")); box.appendChild(a);
+    var m = document.createElement("a");
+    m.className = "fmt-wa-fallback fmt-wa-fallback--mail";
+    m.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+    m.textContent = "Email \u2192";
+    box.appendChild(document.createElement("br")); box.appendChild(a); box.appendChild(m);
   }
-  var MAIL = "contact@favoritesmoroccotours.com", FS = "f7d5c08fb5cfd9ab121b320069439439";
+  var MAIL = "contact@favoritesmoroccotours.com";
   var lang = (document.documentElement.lang || "en").slice(0, 2);
   var S = {
     en: { kicker: "Private tour request", title: "Book your Morocco tour", sub: "Tell us your plans and we reply by email within 24 hours with a tailor-made itinerary and price.",
@@ -608,16 +625,14 @@ document.addEventListener("click", function (e) {
     btn.disabled = true; lbl.textContent = t.sending; toast("load", t.sending2);
     var data = {};
     new FormData(form).forEach(function (v, k) { if (k !== "_honey") data[k] = esc(v); });
-    data._subject = t.subject + " – " + data.tour + " – " + data.name;
-    data._replyto = data.email; data._template = "table"; data._captcha = "false";
+    var subject = t.subject + " – " + data.tour + " – " + data.name;
     data.page = location.href; data.language = lang.toUpperCase();
-    fetch("https://formsubmit.co/ajax/" + FS, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error("fail"); }); })
+    fmtSend(subject, data.email, data)
       .then(function () { fmtTrack("generate_lead", { form_name: "booking", tour_name: data.tour || "", language: lang }); bk.querySelector(".bk-form-wrap").hidden = true; bk.querySelector(".bk-done").hidden = false; form.reset(); toast("ok", t.ok, t.ok2); })
       .catch(function () {
         err.textContent = t.fail; err.hidden = false; toast("bad", t.failT, t.fail);
         var body = ["name", "email", "phone", "arrival", "tour", "adults", "children", "message"].map(function (k) { return k + ": " + (data[k] || ""); }).join("\n");
-        fmtWaBtn(err, data._subject + "\n" + body);
+        fmtWaBtn(err, subject + "\n" + body, subject);
       })
       .then(function () { btn.disabled = false; lbl.textContent = t.send; });
   });
@@ -634,10 +649,9 @@ document.addEventListener("click", function (e) {
       var d = {};
       new FormData(pf).forEach(function (v, k) { if (k !== "_honey" && v) d[k] = esc(v); });
       var who = d.Name || d.Nombre || d.Nome || "";
-      d._subject = t.subject + " – " + who; d._replyto = d.Email || ""; d._template = "table"; d._captcha = "false";
+      var subject = t.subject + " – " + who;
       d.page = location.href; d.language = lang.toUpperCase();
-      fetch("https://formsubmit.co/ajax/" + FS, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === "false") throw new Error("fail"); }); })
+      fmtSend(subject, d.Email || "", d)
         .then(function () {
           fmtTrack("generate_lead", { form_name: pf.classList.contains("ct-form") ? "contact" : "trip_request", language: lang });
           toast("ok", t.ok, t.ok2);
@@ -645,11 +659,11 @@ document.addEventListener("click", function (e) {
         })
         .catch(function () {
           btn.disabled = false; btn.innerHTML = old;
-          var body = Object.keys(d).filter(function (k) { return k.charAt(0) !== "_"; }).map(function (k) { return k + ": " + d[k]; }).join("\n");
+          var body = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n");
           var pe = pf.querySelector(".pf-err");
           if (!pe) { pe = document.createElement("p"); pe.className = "pf-err bk-err"; pe.setAttribute("role", "alert"); btn.insertAdjacentElement("afterend", pe); }
           pe.textContent = t.fail; pe.hidden = false; toast("bad", t.failT, t.fail);
-          fmtWaBtn(pe, d._subject + "\n" + body);
+          fmtWaBtn(pe, subject + "\n" + body, subject);
         });
     });
   });
@@ -709,16 +723,16 @@ document.addEventListener("click", function (e) {
   var lang = (document.documentElement.lang || "en").slice(0, 2);
   var T = {
     en: { tag: "Private tours", h: "Visiting Morocco? See it with a local driver-guide", p: "Private tours from Marrakech, Fes, Casablanca or Tangier, built around your dates. Free itinerary and price within 24 hours, no commitment.",
-          wa: "Ask on WhatsApp", q: "Get a free quote", h2: "Ready to plan your trip?", p2: "Send us your dates and group size. We reply with a tailor-made itinerary today.",
+          wa: "Ask on WhatsApp", q: "Get a free quote",
           msg: "Hello Favorites Morocco Tours! I saw \"{t}\" on your website and I'd like a quote for a private tour.\nDates:\nNumber of people:\nStarting city:" },
     es: { tag: "Tours privados", h: "¿Viajas a Marruecos? Descúbrelo con chófer y guía local", p: "Tours privados desde Marrakech, Fez, Casablanca o Tánger, a tu medida y en tus fechas. Itinerario y precio gratis en 24 horas, sin compromiso.",
-          wa: "Preguntar por WhatsApp", q: "Pedir presupuesto gratis", h2: "¿Listo para organizar tu viaje?", p2: "Dinos tus fechas y cuántos sois. Te respondemos hoy con un itinerario a medida.",
+          wa: "Preguntar por WhatsApp", q: "Pedir presupuesto gratis",
           msg: "¡Hola Favorites Morocco Tours! He visto \"{t}\" en vuestra web y me gustaría un presupuesto para un tour privado.\nFechas:\nNúmero de personas:\nCiudad de inicio:" },
     pt: { tag: "Tours privados", h: "Vai a Marrocos? Conheça com motorista e guia local", p: "Tours privados a partir de Marraquexe, Fez, Casablanca ou Tânger, nas suas datas. Roteiro e preço grátis em 24 horas, sem compromisso.",
-          wa: "Perguntar no WhatsApp", q: "Pedir orçamento grátis", h2: "Pronto para planejar a viagem?", p2: "Envie as datas e o número de pessoas. Respondemos hoje com um roteiro sob medida.",
+          wa: "Perguntar no WhatsApp", q: "Pedir orçamento grátis",
           msg: "Olá Favorites Morocco Tours! Vi \"{t}\" no site de vocês e gostaria de um orçamento para um tour privado.\nDatas:\nNúmero de pessoas:\nCidade de início:" },
     it: { tag: "Tour privati", h: "Vai in Marocco? Scoprilo con autista e guida locale", p: "Tour privati da Marrakech, Fes, Casablanca o Tangeri, sulle tue date. Itinerario e prezzo gratuiti in 24 ore, senza impegno.",
-          wa: "Chiedi su WhatsApp", q: "Preventivo gratuito", h2: "Pronto a organizzare il viaggio?", p2: "Inviaci date e numero di persone. Ti rispondiamo oggi con un itinerario su misura.",
+          wa: "Chiedi su WhatsApp", q: "Preventivo gratuito",
           msg: "Ciao Favorites Morocco Tours! Ho visto \"{t}\" sul vostro sito e vorrei un preventivo per un tour privato.\nDate:\nNumero di persone:\nCittà di partenza:" }
   }[lang] || null;
   if (!T) return;
@@ -749,24 +763,69 @@ document.addEventListener("click", function (e) {
   var planHtml = '<p class="ic-ask">' + PLAN[1] + '</p><div class="pt-days">' + PLAN[2].map(function (d, i) {
     return '<a href="' + PLAN[0] + "?days=" + [3, 4, 7, 10][i] + '">' + d + "</a>";
   }).join("") + "</div>";
-  function card(h, p, slim) {
+  /* Free PDF guide in exchange for an email (gd-). PDF and texts: tools/guide/ */
+  var G = {
+    en: { tag: "Free PDF guide", h: "Going to Morocco? Take our free trip guide", p: "When to go, routes by number of days, tips in dirhams, common scams and a packing list. Eight pages for your phone.", mail: "Your email", when: "When are you travelling?", none: "I don’t know yet", ok: "Send me travel offers by email too (optional)", btn: "Get the free guide", wait: "One moment…", bad: "Please write a valid email.", note: "We use your email to answer you about your trip, and never share it with advertisers. To be removed, write to contact@favoritesmoroccotours.com.", done: "Your guide is ready", done2: "Save it on your phone: it also works without internet.", open: "Open the guide (PDF)", plan: "Plan my route" },
+    es: { tag: "Guía PDF gratis", h: "¿Vas a Marruecos? Llévate nuestra guía gratis", p: "Cuándo ir, rutas según tus días, propinas en dírhams, estafas habituales y lista para la maleta. Ocho páginas para tu móvil.", mail: "Tu email", when: "¿Cuándo viajas?", none: "Aún no lo sé", ok: "Quiero recibir también ofertas de viaje por email (opcional)", btn: "Conseguir la guía gratis", wait: "Un momento…", bad: "Escribe un email válido.", note: "Usamos tu email para responderte sobre tu viaje y nunca lo damos a anunciantes. Para borrarlo, escribe a contact@favoritesmoroccotours.com.", done: "Tu guía está lista", done2: "Guárdala en el móvil: también funciona sin internet.", open: "Abrir la guía (PDF)", plan: "Planificar mi ruta" },
+    pt: { tag: "Guia PDF grátis", h: "Vai ao Marrocos? Leve o nosso guia grátis", p: "Quando ir, roteiros por número de dias, gorjetas em dirhams, golpes comuns e lista para a mala. Oito páginas para o celular.", mail: "Seu e-mail", when: "Quando você viaja?", none: "Ainda não sei", ok: "Quero receber também ofertas de viagem por e-mail (opcional)", btn: "Receber o guia grátis", wait: "Um momento…", bad: "Escreva um e-mail válido.", note: "Usamos seu e-mail para responder sobre a sua viagem e nunca o passamos a anunciantes. Para apagá-lo, escreva para contact@favoritesmoroccotours.com.", done: "Seu guia está pronto", done2: "Salve no celular: também funciona sem internet.", open: "Abrir o guia (PDF)", plan: "Planejar meu roteiro" },
+    it: { tag: "Guida PDF gratuita", h: "Vai in Marocco? Prendi la nostra guida gratuita", p: "Quando andare, itinerari in base ai giorni, mance in dirham, truffe comuni e lista per la valigia. Otto pagine per il telefono.", mail: "La tua email", when: "Quando parti?", none: "Non lo so ancora", ok: "Voglio ricevere anche offerte di viaggio via email (facoltativo)", btn: "Ricevi la guida gratuita", wait: "Un momento…", bad: "Scrivi un’email valida.", note: "Usiamo la tua email per risponderti sul tuo viaggio e non la diamo mai a inserzionisti. Per cancellarla, scrivi a contact@favoritesmoroccotours.com.", done: "La tua guida è pronta", done2: "Salvala sul telefono: funziona anche senza internet.", open: "Apri la guida (PDF)", plan: "Pianifica il mio itinerario" }
+  }[lang];
+  function guideBox() {
+    var KEY = "fmt-guide", el = document.createElement("aside"), had = false;
+    el.className = "ic-card gd"; el.setAttribute("aria-label", G.tag);
+    function done() {
+      el.innerHTML = '<span class="ic-tag">' + G.tag + '</span><p class="ic-h" tabindex="-1">' + G.done + '</p><p class="ic-p">' + G.done2 + '</p><div class="ic-btns">' +
+        '<a class="ic-btn ic-btn--q gd-open" href="/assets/guide/morocco-guide-' + lang + '.pdf" target="_blank" rel="noopener">' + G.open + '</a><a class="gd-plan" href="' + PLAN[0] + '">' + G.plan + "</a></div>";
+    }
+    try { had = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    if (had) { done(); return el; }
+    var now = new Date(), months = "";
+    for (var i = 0; i < 15; i++) {
+      var m = new Date(now.getFullYear(), now.getMonth() + i, 1).toLocaleDateString(lang, { month: "long", year: "numeric" });
+      months += "<option>" + m.charAt(0).toUpperCase() + m.slice(1) + "</option>";
+    }
+    el.innerHTML = '<span class="ic-tag">' + G.tag + '</span><p class="ic-h">' + G.h + '</p><p class="ic-p">' + G.p + '</p><form class="gd-form" novalidate>' +
+      '<label>' + G.mail + '<input type="email" name="email" required autocomplete="email" inputmode="email" aria-describedby="gd-err"></label>' +
+      '<label>' + G.when + '<select name="travel"><option>' + G.none + "</option>" + months + "</select></label>" +
+      '<input class="gd-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<label class="gd-ok"><input type="checkbox" name="offers"><span>' + G.ok + '</span></label>' +
+      '<button class="ic-btn ic-btn--q" type="submit">' + G.btn + '</button><p class="gd-err" id="gd-err" role="alert"></p><p class="gd-note">' + G.note + "</p></form>";
+    var f = el.querySelector("form"), btn = f.querySelector("button"), err = f.querySelector(".gd-err");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (f.company.value) return;
+      var mail = f.email.value.trim(), ok = f.email.checkValidity() && /@[^@\s]+\.[^@\s.]{2,}$/.test(mail);
+      f.email.setAttribute("aria-invalid", ok ? "false" : "true");
+      err.textContent = ok ? "" : G.bad;
+      if (!ok) { f.email.focus(); return; }
+      btn.disabled = true; btn.textContent = G.wait;
+      function show() { done(); el.querySelector(".ic-h").focus(); }
+      fmtSend("Guía gratis: " + mail, mail, { email: mail, travel_date: f.travel.value, accepts_offers: f.offers.checked ? "YES" : "NO", language: lang.toUpperCase(), article: title, page: location.href })
+        .then(function () {
+          fmtTrack("guide_signup", { language: lang, page_path: location.pathname });
+          try { localStorage.setItem(KEY, "1"); } catch (e) {}
+          show();
+        }, show); /* if the email service fails, the reader still gets the guide; fmtSend records a form_error */
+    });
+    return el;
+  }
+  function card(h, p) {
     var el = document.createElement("aside");
-    el.className = "ic-card" + (slim ? " ic-card--slim" : "");
+    el.className = "ic-card";
     el.setAttribute("aria-label", T.tag);
-    el.innerHTML = (slim ? "" : '<span class="ic-tag">' + T.tag + "</span>") +
-      '<p class="ic-h">' + h + '</p><p class="ic-p">' + p + "</p>" + (slim ? "" : planHtml) +
+    el.innerHTML = '<span class="ic-tag">' + T.tag + '</span><p class="ic-h">' + h + '</p><p class="ic-p">' + p + "</p>" + planHtml +
       '<div class="ic-btns"><a class="ic-btn ic-btn--wa" href="' + waHref + '" target="_blank" rel="noopener">' + waSvg + "<span>" + T.wa + "</span></a>" +
       '<a class="ic-btn ic-btn--q" href="#" data-book="">' + T.q + "</a></div>";
     return el;
   }
-  hs[2].parentNode.insertBefore(card(T.h, T.p, false), hs[2]);
-  if (hs.length >= 8) {
-    var k = Math.floor(hs.length * 0.66);
-    if (k > 4) hs[k].parentNode.insertBefore(card(T.h2, T.p2, true), hs[k]);
-  }
+  /* First the free guide (email), for readers who are not ready to book; further down, the tour offer */
+  hs[2].parentNode.insertBefore(guideBox(), hs[2]);
+  var k = Math.max(3, Math.floor(hs.length * 0.6));
+  hs[k].parentNode.insertBefore(card(T.h, T.p), hs[k]);
   document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest(".ic-card a") : null;
-    if (b) fmtTrack("inline_cta_click", { cta: b.closest(".pt-days") ? "planner" : b.classList.contains("ic-btn--wa") ? "whatsapp" : "quote", page_path: location.pathname });
+    if (b && b.classList.contains("gd-open")) fmtTrack("guide_open", { page_path: location.pathname });
+    else if (b) fmtTrack("inline_cta_click", { cta: b.closest(".pt-days") || b.classList.contains("gd-plan") ? "planner" : b.classList.contains("ic-btn--wa") ? "whatsapp" : "quote", page_path: location.pathname });
   }, true);
 })();
 
