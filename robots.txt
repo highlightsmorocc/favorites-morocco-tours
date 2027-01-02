@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /assets/guide/
 
 User-agent: GPTBot
 Allow: /

@@ -1751,3 +1751,28 @@ html[data-theme="dark"] .ab-card p{color:#c6c6c6}
 @media (min-width:1000px){.fhh~#tours{--h:4640px}.fhh~#day-trips{--h:1490px}.fhh~.mz{--h:1200px}}
 @media (min-width:1200px){.fhh~#tours{--h:3270px}.fhh~#day-trips{--h:1470px}.fhh~.mz{--h:1230px}}
 .draw-all .fhh~section{content-visibility:visible!important}
+
+/* ===== Free PDF guide box in the articles (gd-) ===== */
+.gd-form{display:grid;gap:14px}
+.gd-form label{display:grid;gap:6px;font-weight:700;font-size:.92rem;color:#0a0a0a}
+.gd-form input[type="email"],.gd-form select{width:100%;min-height:50px;padding:12px 14px;border:1px solid rgba(10,10,10,.45);border-radius:12px;background:#fff;color:#0a0a0a;font:500 1rem/1.3 inherit;font-family:inherit;transition:var(--ease)}
+.gd-form input:focus-visible,.gd-form select:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:#0a0a0a}
+.gd-form input[aria-invalid="true"]{border-color:#B42318}
+.gd-form .gd-ok{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.45;cursor:pointer}
+.gd-ok input{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:#8A5E00}
+.gd-form button{width:100%;min-height:52px;border:0;cursor:pointer;font-size:1rem;justify-content:center}
+.gd-form button[disabled]{opacity:.7;cursor:progress}
+.gd .gd-err{margin:0!important;color:#B42318!important;font-weight:600;font-size:.92rem}
+.gd .gd-err:empty{display:none}
+.gd .gd-note{margin:0!important;color:#595959!important;font-size:.82rem;line-height:1.5}
+.gd-hp{position:absolute!important;left:-9999px}
+.gd .ic-h:focus{outline:none}
+.ic-card .gd-plan{align-self:center;padding:12px 4px;color:#8A5E00!important;font-weight:700}
+@media(min-width:620px){.gd-form{grid-template-columns:1fr 1fr}.gd-form>:nth-child(n+3){grid-column:1/-1}}
+.fmt-wa-fallback--mail{margin-left:10px;background:#0a0a0a;border:1px solid #FFB703}
+/* The cream cards stay light in the dark theme, so their texts must stay dark */
+html[data-theme="dark"] .ic-card{color-scheme:light}
+html[data-theme="dark"] .ic-card .ic-h,html[data-theme="dark"] .ic-card .ic-ask{color:#0a0a0a!important}
+html[data-theme="dark"] .ic-card .ic-tag{color:#8A5E00}
+html[data-theme="dark"] .ic-card .gd-note{color:#595959!important}
+html[data-theme="dark"] .ic-card .gd-err{color:#B42318!important}
